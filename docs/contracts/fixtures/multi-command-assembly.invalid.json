@@ -1,0 +1,279 @@
+{
+  "contractVersion": "1",
+  "bundleId": "invalid.multi-command-assembly.v1",
+  "projectId": "project-a",
+  "registrationId": "project-a.checkout",
+  "scenarioRelease": {
+    "ref": "urn:a2ui:scenario-release:checkout:1",
+    "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+  },
+  "semanticValidatorProfile": {
+    "ref": "urn:a2ui:validator-profile:project-integration:1",
+    "payloadDigest": "68acacd2c023739c5ac1a0d5f06667805e69a5ebe190641e663676ab5d96bafb"
+  },
+  "businessPortContracts": [
+    {
+      "ref": "urn:a2ui:business-port:order.create:1",
+      "payloadDigest": "4c91c62b808538b40ce21724873254cfac46f3c06e2a7978d9c60c699bb741f8",
+      "payload": {
+        "contractVersion": "1",
+        "portId": "order.create",
+        "portVersion": "1",
+        "toolId": "order.create",
+        "effect": "COMMAND",
+        "executionBoundary": "STANDARD",
+        "inputSchema": {
+          "ref": "urn:a2ui:schema:order-create-input:1",
+          "payloadDigest": "0425f9d398fb4992ebad14eeddeffe91e4ccf684b2e1184cdc34c3ac4d3e4a44"
+        },
+        "outputSchema": {
+          "ref": "urn:a2ui:schema:order-create-output:1",
+          "payloadDigest": "c2b5745df0b76d5f00ec7ea8a138e25754c832582b7f593369d829d703278675"
+        },
+        "errorSchema": {
+          "ref": "urn:a2ui:schema:order-command-error:1",
+          "payloadDigest": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178"
+        },
+        "authorizationPolicy": {
+          "ref": "urn:a2ui:policy:order-create-auth:1",
+          "payloadDigest": "bdf49c3c3882102fc017ffb661108c63a836d065888a4093994398cc55c2ea2f"
+        },
+        "dataAccessPolicy": {
+          "ref": "urn:a2ui:policy:order-create-data:1",
+          "payloadDigest": "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7"
+        },
+        "owner": {
+          "teamId": "order-platform",
+          "serviceOwnerId": "order-command-owner"
+        },
+        "maxAttemptDurationMs": 5000,
+        "maxResponseBytes": 131072,
+        "maxRecords": 1,
+        "transactionOwner": "business_system",
+        "clientSideFanoutAllowed": false,
+        "idempotencyContract": {
+          "ref": "urn:a2ui:idempotency:order-create:1",
+          "payloadDigest": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+        },
+        "queryByBusinessCommandIdContract": {
+          "ref": "urn:a2ui:command-query:order-create:1",
+          "payloadDigest": "d92c6a81b2ff50096bcda80885427d1f59a25b5f483f7055523504925d16ab23"
+        },
+        "unknownOutcomePolicy": "reconcile_same_business_command_id"
+      }
+    },
+    {
+      "ref": "urn:a2ui:business-port:payment.create:1",
+      "payloadDigest": "0e1bcc0cd0c24e9ad2667698f8de3d57aa2a28dd932393ee49427f99fa4c5bce",
+      "payload": {
+        "contractVersion": "1",
+        "portId": "payment.create",
+        "portVersion": "1",
+        "toolId": "payment.create",
+        "effect": "COMMAND",
+        "executionBoundary": "TRUSTED_SERVICE",
+        "inputSchema": {
+          "ref": "urn:a2ui:schema:payment-create-input:1",
+          "payloadDigest": "4565993b571ca807d2c2269e165b1d8530f467fae0abc0b4de03e6adc7480e9e"
+        },
+        "outputSchema": {
+          "ref": "urn:a2ui:schema:payment-create-output:1",
+          "payloadDigest": "1e9608434c692971125feceb34335a386cd5c4b51b5748f1e8b1b9deac471dcf"
+        },
+        "errorSchema": {
+          "ref": "urn:a2ui:schema:payment-command-error:1",
+          "payloadDigest": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178"
+        },
+        "authorizationPolicy": {
+          "ref": "urn:a2ui:policy:payment-create-auth:1",
+          "payloadDigest": "bdf49c3c3882102fc017ffb661108c63a836d065888a4093994398cc55c2ea2f"
+        },
+        "dataAccessPolicy": {
+          "ref": "urn:a2ui:policy:payment-create-data:1",
+          "payloadDigest": "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7"
+        },
+        "owner": {
+          "teamId": "payment-platform",
+          "serviceOwnerId": "payment-command-owner"
+        },
+        "maxAttemptDurationMs": 5000,
+        "maxResponseBytes": 131072,
+        "maxRecords": 1,
+        "transactionOwner": "business_system",
+        "clientSideFanoutAllowed": false,
+        "idempotencyContract": {
+          "ref": "urn:a2ui:idempotency:payment-create:1",
+          "payloadDigest": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+        },
+        "queryByBusinessCommandIdContract": {
+          "ref": "urn:a2ui:command-query:payment-create:1",
+          "payloadDigest": "d92c6a81b2ff50096bcda80885427d1f59a25b5f483f7055523504925d16ab23"
+        },
+        "unknownOutcomePolicy": "reconcile_same_business_command_id"
+      }
+    }
+  ],
+  "businessPortBindings": [
+    {
+      "ref": "urn:a2ui:business-binding:order.create:project-a:test:1",
+      "payloadDigest": "afc339c2f90c7c52201b20feb6a3289316cc9357a2e837486d0dbe78555cdcbc",
+      "payload": {
+        "bindingVersion": "1",
+        "bindingId": "project-a.order.create.test",
+        "partition": {
+          "organizationId": "org-a",
+          "projectId": "project-a",
+          "environment": "test",
+          "tenantId": "tenant-a"
+        },
+        "registrationId": "project-a.checkout",
+        "environment": "test",
+        "portContractRef": "urn:a2ui:business-port:order.create:1",
+        "portContractPayloadDigest": "4c91c62b808538b40ce21724873254cfac46f3c06e2a7978d9c60c699bb741f8",
+        "connector": "versioned_remote_bff",
+        "endpointRef": "service-registry://project-a/order-command/v1",
+        "credentialRef": "secret://project-a/order-command",
+        "audience": "project-a-order-api",
+        "transportContract": {
+          "ref": "urn:a2ui:transport:json-https-obo:1",
+          "payloadDigest": "6694ea8075001f6628da20f1afdafc74a763e2098bafc633b057534792db6aad"
+        },
+        "requestProjection": {
+          "ref": "urn:a2ui:projection:order-create-request:1",
+          "payloadDigest": "1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047"
+        },
+        "responseProjection": {
+          "ref": "urn:a2ui:projection:order-create-response:1",
+          "payloadDigest": "a9f4b3d22a523fdada41c85c175425bcd15b32b4cd0f54d9433accd52d7195a1"
+        }
+      }
+    },
+    {
+      "ref": "urn:a2ui:business-binding:payment.create:project-a:test:1",
+      "payloadDigest": "cf8755fc24674d11357c38c59d5362d0570837b56c81fdbc840b2d02e472946a",
+      "payload": {
+        "bindingVersion": "1",
+        "bindingId": "project-a.payment.create.test",
+        "partition": {
+          "organizationId": "org-a",
+          "projectId": "project-a",
+          "environment": "test",
+          "tenantId": "tenant-a"
+        },
+        "registrationId": "project-a.checkout",
+        "environment": "test",
+        "portContractRef": "urn:a2ui:business-port:payment.create:1",
+        "portContractPayloadDigest": "0e1bcc0cd0c24e9ad2667698f8de3d57aa2a28dd932393ee49427f99fa4c5bce",
+        "connector": "versioned_remote_bff",
+        "endpointRef": "service-registry://project-a/payment-command/v1",
+        "credentialRef": "secret://project-a/payment-command",
+        "audience": "project-a-payment-api",
+        "transportContract": {
+          "ref": "urn:a2ui:transport:json-https-obo:1",
+          "payloadDigest": "6694ea8075001f6628da20f1afdafc74a763e2098bafc633b057534792db6aad"
+        },
+        "requestProjection": {
+          "ref": "urn:a2ui:projection:payment-create-request:1",
+          "payloadDigest": "1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047"
+        },
+        "responseProjection": {
+          "ref": "urn:a2ui:projection:payment-create-response:1",
+          "payloadDigest": "a9f4b3d22a523fdada41c85c175425bcd15b32b4cd0f54d9433accd52d7195a1"
+        }
+      }
+    }
+  ],
+  "viewDataAssemblies": [
+    {
+      "ref": "urn:a2ui:view-data-assembly:invalid-checkout:1",
+      "payloadDigest": "b7e4b21a0a883b16d7be45f30c478d62139b8675782c4d4e7c9a9936f6ecdbf5",
+      "payload": {
+        "assemblyVersion": "1",
+        "assemblyId": "invalid.checkout.read-model",
+        "assemblyOwner": "gateway_read_assembler",
+        "scenarioRelease": {
+          "ref": "urn:a2ui:scenario-release:checkout:1",
+          "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+        },
+        "allowedOrchestrationStates": [
+          "CHECKOUT_LOADING"
+        ],
+        "executionMode": "parallel",
+        "requirements": [
+          {
+            "requirementId": "create-order",
+            "effect": "COMMAND",
+            "portContractRef": "urn:a2ui:business-port:order.create:1",
+            "portContractPayloadDigest": "4c91c62b808538b40ce21724873254cfac46f3c06e2a7978d9c60c699bb741f8",
+            "dependsOn": [],
+            "importance": "required",
+            "inputBindings": [
+              {
+                "targetPointer": "/draft",
+                "source": {
+                  "kind": "trusted_input",
+                  "pointer": "/draft"
+                }
+              }
+            ],
+            "timeoutMs": 5000,
+            "maxAttempts": 1,
+            "cachePolicy": {
+              "mode": "no_store"
+            },
+            "resultSlot": "order"
+          },
+          {
+            "requirementId": "create-payment",
+            "effect": "COMMAND",
+            "portContractRef": "urn:a2ui:business-port:payment.create:1",
+            "portContractPayloadDigest": "0e1bcc0cd0c24e9ad2667698f8de3d57aa2a28dd932393ee49427f99fa4c5bce",
+            "dependsOn": [],
+            "importance": "required",
+            "inputBindings": [
+              {
+                "targetPointer": "/draft",
+                "source": {
+                  "kind": "trusted_input",
+                  "pointer": "/draft"
+                }
+              }
+            ],
+            "timeoutMs": 5000,
+            "maxAttempts": 1,
+            "cachePolicy": {
+              "mode": "no_store"
+            },
+            "resultSlot": "payment"
+          }
+        ],
+        "consistencyGroups": [],
+        "totalDeadlineMs": 5000,
+        "maxConcurrency": 2,
+        "outputViewDataSchema": {
+          "ref": "urn:a2ui:schema:checkout-view-data:1",
+          "payloadDigest": "56f9fe91fb3d5353a060e989838b431530001a27f2b30c54a7d2d787e1635ae7"
+        },
+        "outputProjectionManifest": {
+          "ref": "urn:a2ui:projection:checkout-view-data:1",
+          "payloadDigest": "1b250ea199bec73d392caad39d1167d6edc43c81f20edead86eea52c52b94fc1"
+        },
+        "requiredFailure": "fixed_error",
+        "optionalFailure": "explicit_unavailable_status",
+        "provenanceRequired": true,
+        "commandsAllowed": false
+      }
+    }
+  ],
+  "hostComponentExtensions": [],
+  "componentScenarioBindings": [],
+  "validationMode": "fail_closed",
+  "partition": {
+    "organizationId": "org-a",
+    "projectId": "project-a",
+    "environment": "test",
+    "tenantId": "tenant-a"
+  },
+  "runtimePluginManifests": [],
+  "hostComponentConformanceEvidence": []
+}

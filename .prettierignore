@@ -1,0 +1,11 @@
+.beads/
+.agents/
+.codex/
+AGENTS.md
+docs/
+prototypes/
+node_modules/
+dist/
+dist-types/
+coverage/
+pnpm-lock.yaml

@@ -1,0 +1,22 @@
+{
+  "name": "@a2ui-mesh/presentation-host",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --root ../.. --config vitest.config.ts packages/presentation-host/src --coverage.include='packages/presentation-host/src/**/*.ts' --coverage.reportsDirectory=coverage/presentation-host",
+    "typecheck": "tsc -b"
+  }
+}

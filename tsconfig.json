@@ -1,0 +1,39 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "apps/*/src/**/*.test.ts",
+    "packages/*/src/**/*.test.ts",
+    "tests/**/*.ts",
+    "vitest.config.ts"
+  ],
+  "references": [
+    { "path": "packages/contracts" },
+    { "path": "packages/demo-contracts" },
+    { "path": "packages/project-integration" },
+    { "path": "packages/business-runtime" },
+    { "path": "packages/command-runtime" },
+    { "path": "packages/conversation-runtime" },
+    { "path": "packages/scenario-runtime" },
+    { "path": "packages/agent-runtime" },
+    { "path": "packages/ui-data-projection" },
+    { "path": "packages/generative-ui-core" },
+    { "path": "packages/semantic-catalog" },
+    { "path": "packages/presentation-host" },
+    { "path": "packages/react-antd" },
+    { "path": "packages/vue-element" },
+    { "path": "packages/react-host-sdk" },
+    { "path": "packages/vue-host-sdk" },
+    { "path": "packages/platform-gateway" },
+    { "path": "apps/demo-business-api" },
+    { "path": "apps/demo-gateway" },
+    { "path": "apps/mesh-gateway" },
+    { "path": "apps/react-demo" },
+    { "path": "apps/react-demo/tsconfig.node.json" }
+  ]
+}

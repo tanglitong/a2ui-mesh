@@ -1,0 +1,347 @@
+{
+  "contractVersion": "1",
+  "bundleId": "invalid.component-network.v1",
+  "projectId": "project-a",
+  "registrationId": "project-a.customer-card",
+  "scenarioRelease": {
+    "ref": "urn:a2ui:scenario-release:customer-card:1",
+    "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+  },
+  "semanticValidatorProfile": {
+    "ref": "urn:a2ui:validator-profile:project-integration:1",
+    "payloadDigest": "68acacd2c023739c5ac1a0d5f06667805e69a5ebe190641e663676ab5d96bafb"
+  },
+  "businessPortContracts": [
+    {
+      "ref": "urn:a2ui:business-port:customer.get:1",
+      "payloadDigest": "8fb1369f62a210b4ac9978393fb8d801a57d93e75feceb9dc95486fe769a9288",
+      "payload": {
+        "contractVersion": "1",
+        "portId": "customer.get",
+        "portVersion": "1",
+        "toolId": "customer.get",
+        "effect": "READ",
+        "executionBoundary": "STANDARD",
+        "inputSchema": {
+          "ref": "urn:a2ui:schema:customer-get-input:1",
+          "payloadDigest": "0425f9d398fb4992ebad14eeddeffe91e4ccf684b2e1184cdc34c3ac4d3e4a44"
+        },
+        "outputSchema": {
+          "ref": "urn:a2ui:schema:customer-get-output:1",
+          "payloadDigest": "c2b5745df0b76d5f00ec7ea8a138e25754c832582b7f593369d829d703278675"
+        },
+        "errorSchema": {
+          "ref": "urn:a2ui:schema:directory-error:1",
+          "payloadDigest": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178"
+        },
+        "authorizationPolicy": {
+          "ref": "urn:a2ui:policy:customer-read-auth:1",
+          "payloadDigest": "bdf49c3c3882102fc017ffb661108c63a836d065888a4093994398cc55c2ea2f"
+        },
+        "dataAccessPolicy": {
+          "ref": "urn:a2ui:policy:customer-read-data:1",
+          "payloadDigest": "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7"
+        },
+        "owner": {
+          "teamId": "customer-platform",
+          "serviceOwnerId": "customer-api-owner"
+        },
+        "maxAttemptDurationMs": 1000,
+        "maxResponseBytes": 131072,
+        "maxRecords": 1,
+        "resultKind": "view_data",
+        "readSemantics": {
+          "sideEffectFree": true,
+          "sameInputRetrySafe": true,
+          "maxAttempts": 1,
+          "sourcePosition": "revision",
+          "snapshotToken": {
+            "mode": "none"
+          },
+          "cacheCapability": {
+            "mode": "no_store"
+          }
+        }
+      }
+    }
+  ],
+  "businessPortBindings": [
+    {
+      "ref": "urn:a2ui:business-binding:customer.get:project-a:test:1",
+      "payloadDigest": "92f9a6ee1a2fc9fc6dd6129ba7b2f5f5b10d6a606a8312223fea92ee6c6b7c2c",
+      "payload": {
+        "bindingVersion": "1",
+        "bindingId": "project-a.customer.get.test",
+        "partition": {
+          "organizationId": "org-a",
+          "projectId": "project-a",
+          "environment": "test",
+          "tenantId": "tenant-a"
+        },
+        "registrationId": "project-a.customer-card",
+        "environment": "test",
+        "portContractRef": "urn:a2ui:business-port:customer.get:1",
+        "portContractPayloadDigest": "8fb1369f62a210b4ac9978393fb8d801a57d93e75feceb9dc95486fe769a9288",
+        "connector": "versioned_remote_bff",
+        "endpointRef": "service-registry://project-a/customer/v1",
+        "credentialRef": "secret://project-a/customer-reader",
+        "audience": "project-a-customer-api",
+        "transportContract": {
+          "ref": "urn:a2ui:transport:json-https-obo:1",
+          "payloadDigest": "6694ea8075001f6628da20f1afdafc74a763e2098bafc633b057534792db6aad"
+        },
+        "requestProjection": {
+          "ref": "urn:a2ui:projection:customer-get-request:1",
+          "payloadDigest": "1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047"
+        },
+        "responseProjection": {
+          "ref": "urn:a2ui:projection:customer-get-response:1",
+          "payloadDigest": "a9f4b3d22a523fdada41c85c175425bcd15b32b4cd0f54d9433accd52d7195a1"
+        }
+      }
+    }
+  ],
+  "viewDataAssemblies": [
+    {
+      "ref": "urn:a2ui:view-data-assembly:customer-card:1",
+      "payloadDigest": "b9b1b160da25d6e9622ea242ea4a4a8d0c5d50e25552fce2b53b91aa2200f6aa",
+      "payload": {
+        "assemblyVersion": "1",
+        "assemblyId": "customer-card.project-bff",
+        "assemblyOwner": "project_bff",
+        "scenarioRelease": {
+          "ref": "urn:a2ui:scenario-release:customer-card:1",
+          "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+        },
+        "allowedOrchestrationStates": [
+          "CUSTOMER_CARD_LOADING"
+        ],
+        "aggregateReadPortContractRef": "urn:a2ui:business-port:customer.get:1",
+        "aggregateReadPortContractPayloadDigest": "8fb1369f62a210b4ac9978393fb8d801a57d93e75feceb9dc95486fe769a9288",
+        "internalFanoutOpaqueToGateway": true,
+        "totalDeadlineMs": 1000,
+        "outputViewDataSchema": {
+          "ref": "urn:a2ui:schema:customer-card-view-data:1",
+          "payloadDigest": "56f9fe91fb3d5353a060e989838b431530001a27f2b30c54a7d2d787e1635ae7"
+        },
+        "outputProjectionManifest": {
+          "ref": "urn:a2ui:projection:customer-card-view-data:1",
+          "payloadDigest": "1b250ea199bec73d392caad39d1167d6edc43c81f20edead86eea52c52b94fc1"
+        },
+        "requiredFailure": "fixed_error",
+        "provenanceRequired": true,
+        "commandsAllowed": false,
+        "aggregateRequirementId": "customer-card.project-bff.aggregate",
+        "resultSlot": "aggregateResult"
+      }
+    }
+  ],
+  "hostComponentExtensions": [
+    {
+      "ref": "urn:a2ui:component-extension:project-a.customer-card:1",
+      "payloadDigest": "1d40c27d15007664267a32ea919c6eec9e3af1d841d4716416cfd8d83e11781a",
+      "payload": {
+        "extensionVersion": "1",
+        "extensionId": "project-a.customer-card",
+        "ownerNamespace": "project-a",
+        "capabilityId": "project-a.CustomerCard",
+        "capabilityVersion": "1",
+        "portability": "host_only",
+        "semanticPropsSchema": {
+          "ref": "urn:a2ui:schema:project-a-customer-card-props:1",
+          "payloadDigest": "bdbb534687af8635f8e5ab027ff80d812bd8fd0cfa71279dea993121264a9712"
+        },
+        "semanticSchemaPolicy": {
+          "rootType": "object",
+          "additionalProperties": false,
+          "remoteRefs": "forbidden",
+          "externalChildren": "forbidden",
+          "escapeFields": [
+            "callback",
+            "className",
+            "componentType",
+            "html",
+            "moduleUrl",
+            "script",
+            "style"
+          ]
+        },
+        "bindingSlots": [],
+        "actionSlots": [],
+        "rendererAdapters": [
+          {
+            "manifestVersion": "1",
+            "adapterId": "project-a.customer-card.react-antd",
+            "adapterVersion": "1",
+            "rendererTarget": "react_antd",
+            "adapterArtifact": {
+              "ref": "urn:a2ui:artifact:project-a-customer-card-react-antd:1",
+              "payloadDigest": "ae1eae1d76e5b7c865c4122ce366a08025842566d2d96c75cc13e6353a73db0d"
+            },
+            "frameworkPeerProfilePayloadDigest": "2ffc1d06387ef8bb7a34312b6c6c3f691550684508c3ce7ee3889375a18d6fa0",
+            "themeAdapterPayloadDigest": "3cb8201e7ff1e7777446032ef1bf4338535aadbabe464c15411cdce8c2317590",
+            "localizationAdapterPayloadDigest": "77d9bce4a13de264ff0526e2f26923e29ecf2de9f156d077ff6408bfc352007a",
+            "stagingSafetyEvidencePayloadDigest": "e919a75364398a449f860aeadddc57fa0502145a4e63959ddb33c417a48dc0da",
+            "accessibilityEvidencePayloadDigest": "b6b8d090aac80aa0db279d56c45f585cf8c6e28c4a44c09a76e8815ebdcb58dc",
+            "loading": "build_time_static",
+            "networkAccess": "forbidden",
+            "storageAccess": "forbidden",
+            "globalEffects": "forbidden",
+            "dynamicCode": "forbidden",
+            "runtimePluginManifest": {
+              "ref": "urn:a2ui:runtime-plugin-manifest:project-a.customer-card.react-antd:1",
+              "payloadDigest": "565afc86f5b2bc5aa0fd395689097ee4121a321b7df499507aa579bd5641fdd8"
+            },
+            "dependencyLock": {
+              "ref": "urn:a2ui:dependency-lock:project-a:1",
+              "payloadDigest": "1493b93f47efddb5d393e4c620ae7063ed1a6ad3b6354e3b9f65565354b709c4"
+            },
+            "sbom": {
+              "ref": "urn:a2ui:sbom:project-a:1",
+              "payloadDigest": "981867c260e3981ca101d1542bd9bb1b740975cf6ce9e3e502887e5cbccf63ce"
+            }
+          }
+        ],
+        "installMode": "build_time_effective_catalog",
+        "networkAccess": "allowed",
+        "browserStorageAccess": "forbidden",
+        "businessStateMutation": "forbidden",
+        "stagingSafe": true,
+        "trustedCodeOnly": true,
+        "conformanceFixtureSet": {
+          "ref": "urn:a2ui:fixture-set:project-a-customer-card:1",
+          "payloadDigest": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+        },
+        "accessibilityContract": {
+          "ref": "urn:a2ui:a11y:project-a-customer-card:1",
+          "payloadDigest": "b6b8d090aac80aa0db279d56c45f585cf8c6e28c4a44c09a76e8815ebdcb58dc"
+        },
+        "runtimeEffectContract": {
+          "ref": "urn:a2ui:runtime-effect:pure-leaf-component:1",
+          "payloadDigest": "d92c6a81b2ff50096bcda80885427d1f59a25b5f483f7055523504925d16ab23"
+        },
+        "maxRenderedInstances": 1
+      }
+    }
+  ],
+  "componentScenarioBindings": [
+    {
+      "ref": "urn:a2ui:component-scenario-binding:customer-card:project-a:1",
+      "payloadDigest": "6e59151e91789fccb96d35845aef9e23c5b4b18a95922d0fc0781777475c9377",
+      "payload": {
+        "bindingVersion": "1",
+        "bindingId": "project-a.customer-card.customer-card",
+        "registrationId": "project-a.customer-card",
+        "scenarioRelease": {
+          "ref": "urn:a2ui:scenario-release:customer-card:1",
+          "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+        },
+        "recipe": {
+          "ref": "urn:a2ui:recipe:customer-card:1",
+          "payloadDigest": "e1d8e552330911f9f779f85b6f2c00a15e790dcc3fbb3b28f5da1d660a30c5b8"
+        },
+        "expansionTemplate": {
+          "ref": "urn:a2ui:expansion-template:customer-card:1",
+          "payloadDigest": "167f448f11f389abcfaa904a1bfc1f05d4ee90bc3ebc7ef5e708a0bf3f50de69"
+        },
+        "componentExtension": {
+          "ref": "urn:a2ui:component-extension:project-a.customer-card:1",
+          "payloadDigest": "1d40c27d15007664267a32ea919c6eec9e3af1d841d4716416cfd8d83e11781a"
+        },
+        "bindingMappings": [],
+        "actionMappings": [],
+        "partition": {
+          "organizationId": "org-a",
+          "projectId": "project-a",
+          "environment": "test",
+          "tenantId": "tenant-a"
+        }
+      }
+    }
+  ],
+  "validationMode": "fail_closed",
+  "partition": {
+    "organizationId": "org-a",
+    "projectId": "project-a",
+    "environment": "test",
+    "tenantId": "tenant-a"
+  },
+  "runtimePluginManifests": [
+    {
+      "ref": "urn:a2ui:runtime-plugin-manifest:project-a.customer-card.react-antd:1",
+      "payloadDigest": "565afc86f5b2bc5aa0fd395689097ee4121a321b7df499507aa579bd5641fdd8",
+      "payload": {
+        "manifestVersion": "1",
+        "pluginId": "project-a.customer-card.react-antd",
+        "pluginVersion": "1",
+        "rendererTarget": "react_antd",
+        "entrypointPath": "dist/project-a.customer-card.react-antd.mjs",
+        "files": [
+          {
+            "path": "dist/project-a.customer-card.react-antd.mjs",
+            "mediaType": "text/javascript",
+            "byteLength": 4096,
+            "sha256": "ae1eae1d76e5b7c865c4122ce366a08025842566d2d96c75cc13e6353a73db0d"
+          }
+        ],
+        "remoteEntrypoints": "forbidden",
+        "symbolicLinks": "forbidden",
+        "dynamicImport": "forbidden",
+        "dependencyLock": {
+          "ref": "urn:a2ui:dependency-lock:project-a:1",
+          "payloadDigest": "1493b93f47efddb5d393e4c620ae7063ed1a6ad3b6354e3b9f65565354b709c4"
+        },
+        "sbom": {
+          "ref": "urn:a2ui:sbom:project-a:1",
+          "payloadDigest": "981867c260e3981ca101d1542bd9bb1b740975cf6ce9e3e502887e5cbccf63ce"
+        },
+        "packageArtifact": {
+          "ref": "urn:a2ui:artifact:project-a-customer-card-react-antd:1",
+          "payloadDigest": "ae1eae1d76e5b7c865c4122ce366a08025842566d2d96c75cc13e6353a73db0d"
+        }
+      }
+    }
+  ],
+  "hostComponentConformanceEvidence": [
+    {
+      "ref": "urn:a2ui:host-component-evidence:project-a.customer-card.react-antd:1",
+      "payloadDigest": "3eaf5af581a4a22273f5aaab3b3c34b2a42479bd87528a952ac21a8a9d83aa5c",
+      "payload": {
+        "evidenceVersion": "1",
+        "extensionContract": {
+          "ref": "urn:a2ui:component-extension:project-a.customer-card:1",
+          "payloadDigest": "1d40c27d15007664267a32ea919c6eec9e3af1d841d4716416cfd8d83e11781a"
+        },
+        "rendererAdapterArtifact": {
+          "ref": "urn:a2ui:artifact:project-a-customer-card-react-antd:1",
+          "payloadDigest": "ae1eae1d76e5b7c865c4122ce366a08025842566d2d96c75cc13e6353a73db0d"
+        },
+        "runtimePluginManifest": {
+          "ref": "urn:a2ui:runtime-plugin-manifest:project-a.customer-card.react-antd:1",
+          "payloadDigest": "565afc86f5b2bc5aa0fd395689097ee4121a321b7df499507aa579bd5641fdd8"
+        },
+        "catalogRuntimeIdentity": {
+          "ref": "urn:a2ui:catalog-runtime-identity:project-a.customer-card.react-antd:1",
+          "payloadDigest": "8290d35eb2535cb79f13941c3c7af61fed595391ce66a02a8baf9f9e794572eb"
+        },
+        "compilerTarget": {
+          "ref": "urn:a2ui:compiler-target:project-a.customer-card.react-antd:1",
+          "payloadDigest": "8ae89092797f3bc178ede86164fbd520dcdbc939f12f0b763a823dd048e246ac"
+        },
+        "fixtureSet": {
+          "ref": "urn:a2ui:fixture-set:project-a-customer-card:1",
+          "payloadDigest": "f16d05ec6b29248d2c61adb1e9263f78e4f7bace1b955014a2d17872cfe4064d"
+        },
+        "rendererProfileDigest": "2ffc1d06387ef8bb7a34312b6c6c3f691550684508c3ce7ee3889375a18d6fa0",
+        "observations": {
+          "network": "no_access_observed",
+          "storage": "no_access_observed",
+          "globalEffects": "none_observed",
+          "dynamicCode": "none_observed",
+          "staging": "pass",
+          "accessibility": "pass"
+        }
+      }
+    }
+  ]
+}

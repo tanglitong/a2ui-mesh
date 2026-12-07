@@ -1,0 +1,33 @@
+{
+  "componentActionMapping": {
+    "slotId": "openOrder",
+    "actionId": "order.details.open",
+    "actionDefinition": {
+      "ref": "urn:a2ui:action-definition:order.details.open:1",
+      "payloadDigest": "bd938c688f49b77c7fc537c6b9222e2c97ebddd63076b87f2feaec66fb9c05d0"
+    }
+  },
+  "templateActionInjection": {
+    "slotId": "openOrder",
+    "actionId": "order.cancel",
+    "actionDefinition": {
+      "ref": "urn:a2ui:action-definition:order.details.open:1",
+      "payloadDigest": "bd938c688f49b77c7fc537c6b9222e2c97ebddd63076b87f2feaec66fb9c05d0"
+    }
+  },
+  "registeredAction": {
+    "actionDefinition": {
+      "ref": "urn:a2ui:action-definition:order.details.open:1",
+      "payloadDigest": "bd938c688f49b77c7fc537c6b9222e2c97ebddd63076b87f2feaec66fb9c05d0"
+    },
+    "actionId": "order.details.open",
+    "profile": {
+      "effect": "TRANSITION",
+      "executionBoundary": "STANDARD"
+    },
+    "contextSchema": {
+      "ref": "urn:a2ui:schema:open-order-context:1",
+      "payloadDigest": "28e7f6bace154a6764f8ab9a63c55096f294e9d81c99b8dd4536d990c2be53f3"
+    }
+  }
+}

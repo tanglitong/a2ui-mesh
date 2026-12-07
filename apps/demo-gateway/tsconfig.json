@@ -1,0 +1,25 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "dist",
+    "skipLibCheck": true,
+    "rootDir": "src",
+    "sourceMap": true,
+    "tsBuildInfoFile": "dist/.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.test.ts"],
+  "references": [
+    { "path": "../../packages/agent-runtime" },
+    { "path": "../../packages/command-runtime" },
+    { "path": "../../packages/contracts" },
+    { "path": "../demo-business-api" },
+    { "path": "../../packages/generative-ui-core" },
+    { "path": "../../packages/platform-gateway" },
+    { "path": "../../packages/react-antd" },
+    { "path": "../../packages/scenario-runtime" }
+  ]
+}

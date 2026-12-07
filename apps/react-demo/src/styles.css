@@ -1,0 +1,604 @@
+:root {
+  color: #152033;
+  background: #eef3f8;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  font-synthesis: none;
+}
+
+.customer-duplicate-match-card {
+  border-color: color-mix(in srgb, var(--demo-accent, #1677ff) 42%, transparent);
+}
+
+.customer-duplicate-match-card .ant-card-head-title {
+  white-space: normal;
+}
+
+:root[data-theme='dark'] {
+  color: #edf4ff;
+  background: #101722;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+.demo-shell {
+  display: grid;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  background:
+    radial-gradient(circle at 90% 0%, rgb(58 129 255 / 14%), transparent 32rem),
+    linear-gradient(180deg, #f8fbff 0%, #edf3f9 100%);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.demo-shell .ant-btn-primary {
+  border-color: #0958d9;
+  background: #0958d9;
+}
+
+.scenario-surface .ant-btn-primary .ant-typography {
+  color: inherit;
+}
+
+:root[data-theme='dark'] .demo-shell {
+  background:
+    radial-gradient(circle at 90% 0%, rgb(70 140 255 / 22%), transparent 32rem),
+    linear-gradient(180deg, #111925 0%, #0a1018 100%);
+}
+
+.demo-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 72px;
+  padding: 12px 28px;
+  border-bottom: 1px solid rgb(91 112 142 / 18%);
+  background: rgb(255 255 255 / 86%);
+  backdrop-filter: blur(18px);
+}
+
+:root[data-theme='dark'] .demo-header {
+  background: rgb(16 23 34 / 88%);
+}
+
+.brand-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.brand-button small {
+  display: block;
+  margin-top: 2px;
+  color: #708099;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  color: white;
+  background: linear-gradient(135deg, #176bff, #49a2ff);
+  box-shadow: 0 10px 26px rgb(23 107 255 / 24%);
+  font-weight: 800;
+}
+
+.demo-layout {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.demo-layout--single {
+  display: flex;
+  justify-content: center;
+}
+
+.scenario-nav {
+  display: flex;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px 20px;
+  border-right: 1px solid rgb(91 112 142 / 14%);
+}
+
+.scenario-nav .ant-btn {
+  height: auto;
+  min-height: 42px;
+  padding-block: 9px;
+  text-align: left;
+  white-space: normal;
+}
+
+.demo-main {
+  display: grid;
+  overflow: hidden;
+  width: 100%;
+  max-width: 980px;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 980px;
+  padding: 26px clamp(24px, 5vw, 72px);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+}
+
+.demo-eyebrow {
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.demo-main > [data-demo-scenario-chat],
+.demo-main > [data-dynamic-chat] {
+  min-height: 0;
+}
+
+.dynamic-empty-state {
+  max-width: 760px;
+  text-align: center;
+}
+
+.a2ui-mesh-chatbox {
+  display: grid;
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+  border: 1px solid rgb(91 112 142 / 16%);
+  border-radius: 22px;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 24px 70px rgb(27 54 91 / 12%);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+.scenario-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgb(91 112 142 / 14%);
+}
+
+.scenario-chat-header__status {
+  width: 10px;
+  height: 10px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #12a150;
+  box-shadow: 0 0 0 2px rgb(18 161 80 / 16%);
+}
+
+.scenario-chat-header strong,
+.scenario-chat-header small {
+  display: block;
+}
+
+.scenario-chat-header small {
+  margin-top: 3px;
+  color: #708099;
+}
+
+.a2ui-mesh-chatbox__timeline {
+  display: flex;
+  overflow-y: auto;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 24px;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+.a2ui-mesh-chatbox__empty {
+  display: grid;
+  flex: 1;
+  min-height: 280px;
+  place-items: center;
+  padding: 32px;
+  color: #63728a;
+  text-align: center;
+}
+
+.a2ui-mesh-chatbox__turn {
+  max-width: min(80%, 720px);
+  padding: 12px 16px;
+  border-radius: 18px 18px 18px 5px;
+  background: #f1f4f8;
+  line-height: 1.65;
+}
+
+.a2ui-mesh-chatbox__turn--user {
+  align-self: flex-end;
+  border-radius: 18px 18px 5px;
+  color: white;
+  background: linear-gradient(135deg, #176bff, #0958d9);
+  box-shadow: 0 8px 24px rgb(9 88 217 / 18%);
+}
+
+.a2ui-mesh-chatbox__turn--activity {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+}
+
+.a2ui-mesh-chatbox__turn--system,
+.a2ui-mesh-chatbox__turn--tool {
+  border: 1px solid #ffccc7;
+  color: #7a271a;
+  background: #fff2f0;
+}
+
+.a2ui-mesh-chatbox__turn p {
+  min-height: 1.65em;
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+}
+
+.a2ui-mesh-chatbox__role {
+  display: block;
+  opacity: 0.68;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.a2ui-mesh-chatbox__turn--pending {
+  min-width: 220px;
+}
+
+.a2ui-mesh-chatbox__thinking-copy {
+  display: inline-block;
+  margin-top: 5px;
+  color: #4b5d76;
+}
+
+.a2ui-mesh-chatbox__thinking-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.a2ui-mesh-chatbox__thinking-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  animation: demo-thinking 1.1s infinite ease-in-out;
+  background: #176bff;
+}
+
+.a2ui-mesh-chatbox__thinking-dots i:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.a2ui-mesh-chatbox__thinking-dots i:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.a2ui-mesh-chatbox__caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  animation: demo-caret 0.8s step-end infinite;
+  background: currentColor;
+  vertical-align: -0.12em;
+}
+
+.a2ui-mesh-chatbox__composer {
+  display: grid;
+  gap: 8px;
+  padding: 16px 22px 20px;
+  border-top: 1px solid rgb(91 112 142 / 14%);
+  background: #fbfcfe;
+}
+
+.a2ui-mesh-chatbox__label {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.a2ui-mesh-chatbox__composer-field {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #aab8ca;
+  border-radius: 18px;
+  background: white;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.a2ui-mesh-chatbox__composer-field:focus-within {
+  border-color: #176bff;
+  box-shadow: 0 0 0 3px rgb(23 107 255 / 16%);
+}
+
+.a2ui-mesh-chatbox__composer textarea {
+  width: 100%;
+  min-height: 108px;
+  resize: none;
+  padding: 15px 58px 46px 16px;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  line-height: 1.55;
+}
+
+.a2ui-mesh-chatbox__composer textarea:focus-visible {
+  outline: 0;
+}
+
+.a2ui-mesh-chatbox__composer textarea:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.a2ui-mesh-chatbox__primary-control {
+  position: absolute;
+  right: 11px;
+  bottom: 11px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: #152033;
+  cursor: pointer;
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease,
+    background 140ms ease;
+}
+
+.a2ui-mesh-chatbox__primary-control:hover:not(:disabled) {
+  background: #050b14;
+  transform: translateY(-1px);
+}
+
+.a2ui-mesh-chatbox__primary-control:focus-visible {
+  outline: 3px solid rgb(23 107 255 / 30%);
+  outline-offset: 2px;
+}
+
+.a2ui-mesh-chatbox__primary-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.a2ui-mesh-chatbox__primary-control[data-control-mode='stop'] {
+  background: #152033;
+}
+
+.a2ui-mesh-chatbox__primary-control svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.a2ui-mesh-chatbox__primary-control[data-control-mode='send'] svg {
+  fill: none;
+}
+
+.a2ui-mesh-chatbox__secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.a2ui-mesh-chatbox__secondary-actions button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid #aab8ca;
+  border-radius: 9px;
+  color: inherit;
+  background: white;
+  cursor: pointer;
+}
+
+.a2ui-mesh-chatbox__status {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:root[data-theme='dark'] .a2ui-mesh-chatbox,
+:root[data-theme='dark'] .conversation-activity-surface {
+  background: #151e2b;
+}
+
+:root[data-theme='dark'] .a2ui-mesh-chatbox__composer,
+:root[data-theme='dark'] .a2ui-mesh-chatbox__composer-field {
+  background: #101722;
+}
+
+.conversation-activity-surface {
+  padding: 18px;
+  border: 1px solid #d7e0eb;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 12px 34px rgb(27 54 91 / 8%);
+}
+
+/*
+ * The portable component graph never contains AntD props or CSS. These rules only tune the
+ * installed React/AntD renderer's committed host surface so generated compositions retain a
+ * coherent product density inside the Chatbox.
+ */
+.conversation-activity-surface [data-a2ui-renderer='react-antd'] .ant-card {
+  height: 100%;
+}
+
+.conversation-activity-surface [data-a2ui-renderer='react-antd'] .ant-form-item {
+  min-width: min(220px, 100%);
+  margin-bottom: 0;
+}
+
+.conversation-activity-surface [data-a2ui-renderer='react-antd'] [role='listitem'] {
+  align-items: stretch;
+}
+
+.conversation-activity-surface [data-a2ui-renderer='react-antd'] .ant-table-wrapper {
+  overflow-x: auto;
+}
+
+.conversation-activity-error {
+  color: #b42318;
+}
+
+@keyframes demo-thinking {
+  0%,
+  70%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes demo-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a2ui-mesh-chatbox__thinking-dots i,
+  .a2ui-mesh-chatbox__caret {
+    animation: none;
+  }
+}
+
+.scenario-surface {
+  min-height: 360px;
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid var(--demo-border, #d9d9d9);
+  border-radius: 16px;
+  background: var(--demo-surface, #fff);
+}
+
+[data-demo-route] {
+  display: grid;
+  min-height: 540px;
+  place-items: center;
+  border: 1px dashed rgb(70 112 176 / 35%);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 72%);
+}
+
+:root[data-theme='dark'] [data-demo-route] {
+  background: rgb(20 29 43 / 78%);
+}
+
+.fatal-error {
+  width: min(720px, calc(100% - 48px));
+  margin: 10vh auto;
+  padding: 32px;
+  border: 1px solid #ffccc7;
+  border-radius: 20px;
+  background: #fff2f0;
+}
+
+@media (max-width: 760px) {
+  .demo-header {
+    position: static;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .demo-layout {
+    grid-template-columns: 1fr;
+    height: 100%;
+    min-height: 0;
+  }
+
+  .scenario-nav {
+    overflow-x: auto;
+    flex-direction: row;
+    border-right: 0;
+    border-bottom: 1px solid rgb(91 112 142 / 14%);
+  }
+
+  .scenario-nav .ant-btn {
+    flex: 0 0 auto;
+  }
+
+  .demo-main {
+    overflow: hidden;
+    height: 100%;
+    min-height: 0;
+    padding: 28px 16px;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .demo-main > [data-demo-scenario-chat],
+  .demo-main > [data-dynamic-chat] {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .a2ui-mesh-chatbox__timeline {
+    padding: 18px 14px;
+  }
+
+  .a2ui-mesh-chatbox__turn {
+    max-width: 92%;
+  }
+}

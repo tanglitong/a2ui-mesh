@@ -1,0 +1,522 @@
+{
+  "ref": "urn:a2ui-mesh:semantic-catalog-source:generative-ui-v2:2",
+  "payloadDigest": "ebd315f9ed36f1c70d1e147a4234e0f80ac385343adae65024b74f6d316829d3",
+  "payload": {
+    "catalogVersion": "2",
+    "catalogId": "urn:a2ui-mesh:catalog:react-antd:generative-g3:1",
+    "plannedComponentsActivated": true,
+    "componentOrder": [
+      "Button",
+      "Card",
+      "CheckBox",
+      "ChoicePicker",
+      "Column",
+      "DataTable",
+      "List",
+      "Metric",
+      "Row",
+      "StatusBadge",
+      "Text",
+      "TextField"
+    ],
+    "components": [
+      {
+        "capabilityId": "Button",
+        "category": "action",
+        "childMode": "single",
+        "description": "Triggers one pre-registered standard Action. It never invokes a business API directly.",
+        "requiredProps": ["child"],
+        "semanticProps": ["action", "child", "formId", "isValid", "variant"],
+        "bindingProps": [],
+        "actionProps": ["action"],
+        "promptPropContract": {
+          "action": "required pre-registered action reference",
+          "formId": "optional stable form identity; when present, the Host validates that form before dispatch",
+          "isValid": "optional boolean",
+          "variant": ["borderless", "primary"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Button@6.6.0",
+          "vueElement": "element-plus.ElButton@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Card",
+        "category": "layout",
+        "childMode": "single",
+        "description": "Groups one semantic child into a visually bounded content region.",
+        "requiredProps": ["child"],
+        "semanticProps": ["child", "weight"],
+        "bindingProps": [],
+        "actionProps": [],
+        "promptPropContract": {
+          "weight": "optional non-negative number"
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Card@6.6.0",
+          "vueElement": "element-plus.ElCard@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "CheckBox",
+        "category": "input",
+        "childMode": "none",
+        "description": "Edits one boolean draft value with an accessible label and validation errors.",
+        "requiredProps": ["label", "value"],
+        "semanticProps": ["fieldKey", "formId", "label", "required", "validationErrors", "value"],
+        "bindingProps": ["value"],
+        "actionProps": [],
+        "promptPropContract": {
+          "fieldKey": "stable field identity required together with formId",
+          "formId": "stable form identity required together with fieldKey",
+          "label": "non-empty string",
+          "required": "optional boolean; true requires the checkbox to be checked",
+          "validationErrors": "optional string array",
+          "value": "boolean binding"
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Checkbox@6.6.0",
+          "vueElement": "element-plus.ElCheckbox@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "ChoicePicker",
+        "category": "input",
+        "childMode": "none",
+        "description": "Selects one or more values from server-provided semantic options.",
+        "requiredProps": ["label", "options", "value"],
+        "semanticProps": [
+          "fieldKey",
+          "filterable",
+          "formId",
+          "label",
+          "maxSelections",
+          "minSelections",
+          "options",
+          "required",
+          "validationErrors",
+          "value",
+          "variant"
+        ],
+        "bindingProps": ["value"],
+        "actionProps": [],
+        "promptPropContract": {
+          "fieldKey": "stable field identity required together with formId",
+          "filterable": "optional boolean",
+          "formId": "stable form identity required together with fieldKey",
+          "label": "non-empty string",
+          "maxSelections": "optional integer from 1 through 100",
+          "minSelections": "optional integer from 0 through 100",
+          "options": [{ "label": "display string or binding", "value": "stable string" }],
+          "required": "optional boolean",
+          "validationErrors": "optional server-authored string array",
+          "value": "string-array binding",
+          "variant": ["multipleSelection", "mutuallyExclusive"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Select@6.6.0",
+          "vueElement": "element-plus.ElSelect@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Column",
+        "category": "layout",
+        "childMode": "list",
+        "description": "Stacks semantic children vertically with portable alignment and weighting.",
+        "requiredProps": ["children"],
+        "semanticProps": ["align", "children", "justify", "weight"],
+        "bindingProps": ["children"],
+        "actionProps": [],
+        "promptPropContract": {
+          "align": ["center", "end", "start", "stretch"],
+          "justify": ["center", "end", "spaceAround", "spaceBetween", "spaceEvenly", "start"],
+          "weight": "optional non-negative number"
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Flex@6.6.0",
+          "vueElement": "element-plus.ElSpace@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "DataTable",
+        "category": "data",
+        "childMode": "none",
+        "description": "Displays authorized row data using explicit semantic columns and an accessible label.",
+        "requiredProps": ["ariaLabel", "columns", "rows", "rowKey"],
+        "semanticProps": ["ariaLabel", "columns", "emptyText", "rows", "rowKey", "size"],
+        "bindingProps": ["rows"],
+        "actionProps": [],
+        "promptPropContract": {
+          "ariaLabel": "non-empty accessible label",
+          "columns": [{ "key": "authorized business field", "label": "display label" }],
+          "emptyText": "optional string",
+          "rowKey": "stable business field",
+          "rows": "authorized row-array binding",
+          "size": ["compact", "default"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Table@6.6.0",
+          "vueElement": "element-plus.ElTable@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "List",
+        "category": "data",
+        "childMode": "list",
+        "description": "Renders a finite vertical or horizontal collection of semantic children.",
+        "requiredProps": ["children"],
+        "semanticProps": ["align", "children", "direction"],
+        "bindingProps": ["children"],
+        "actionProps": [],
+        "promptPropContract": {
+          "align": ["center", "end", "start", "stretch"],
+          "direction": ["horizontal", "vertical"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Flex@6.6.0",
+          "vueElement": "element-plus.ElSpace@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Metric",
+        "category": "data",
+        "childMode": "none",
+        "description": "Displays one labelled numeric or textual summary value without business interpretation.",
+        "requiredProps": ["label", "value"],
+        "semanticProps": ["label", "precision", "suffix", "value"],
+        "bindingProps": ["value"],
+        "actionProps": [],
+        "promptPropContract": {
+          "label": "non-empty string",
+          "precision": "optional integer from 0 through 6",
+          "suffix": "optional string",
+          "value": "number, string or binding"
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Statistic@6.6.0",
+          "vueElement": "element-plus.ElStatistic@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Row",
+        "category": "layout",
+        "childMode": "list",
+        "description": "Places semantic children in a wrapping horizontal row.",
+        "requiredProps": ["children"],
+        "semanticProps": ["align", "children", "justify", "weight"],
+        "bindingProps": ["children"],
+        "actionProps": [],
+        "promptPropContract": {
+          "align": ["center", "end", "start", "stretch"],
+          "justify": ["center", "end", "spaceAround", "spaceBetween", "spaceEvenly", "start"],
+          "weight": "optional non-negative number"
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Flex@6.6.0",
+          "vueElement": "element-plus.ElSpace@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "StatusBadge",
+        "category": "content",
+        "childMode": "none",
+        "description": "Displays a semantic status label using a portable tone rather than a library color prop.",
+        "requiredProps": ["label", "tone"],
+        "semanticProps": ["label", "tone"],
+        "bindingProps": ["label", "tone"],
+        "actionProps": [],
+        "promptPropContract": {
+          "label": "non-empty string or binding",
+          "tone": ["danger", "info", "neutral", "success", "warning"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Tag@6.6.0",
+          "vueElement": "element-plus.ElTag@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Text",
+        "category": "content",
+        "childMode": "none",
+        "description": "Displays trusted text with a portable body or heading variant.",
+        "requiredProps": ["text"],
+        "semanticProps": ["text", "variant"],
+        "bindingProps": ["text"],
+        "actionProps": [],
+        "promptPropContract": {
+          "text": "string or binding",
+          "variant": ["body", "h3"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Typography@6.6.0",
+          "vueElement": "element-plus.ElText@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "TextField",
+        "category": "input",
+        "childMode": "none",
+        "description": "Edits one textual draft value with label, semantic variant and validation errors.",
+        "requiredProps": ["label", "value"],
+        "semanticProps": [
+          "fieldKey",
+          "formId",
+          "format",
+          "label",
+          "maxLength",
+          "minLength",
+          "required",
+          "validationErrors",
+          "value",
+          "variant"
+        ],
+        "bindingProps": ["value"],
+        "actionProps": [],
+        "promptPropContract": {
+          "fieldKey": "stable field identity required together with formId",
+          "formId": "stable form identity required together with fieldKey",
+          "format": ["email", "plain"],
+          "label": "non-empty string",
+          "maxLength": "optional integer from 1 through 4096",
+          "minLength": "optional integer from 0 through 10000",
+          "required": "optional boolean",
+          "validationErrors": "optional string array",
+          "value": "string binding",
+          "variant": ["longText", "number", "obscured", "shortText"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Input@6.6.0",
+          "vueElement": "element-plus.ElInput@2.14.4"
+        }
+      }
+    ],
+    "plannedComponentOrder": [
+      "Alert",
+      "Descriptions",
+      "Divider",
+      "EmptyState",
+      "Grid",
+      "Image",
+      "Money",
+      "NumberStepper",
+      "Progress",
+      "Result"
+    ],
+    "plannedComponents": [
+      {
+        "capabilityId": "Alert",
+        "category": "feedback",
+        "childMode": "none",
+        "description": "Shows a bounded informational, success, warning or error message without executing recovery logic.",
+        "requiredProps": ["message", "tone"],
+        "semanticProps": ["description", "message", "showIcon", "tone"],
+        "bindingProps": ["description", "message"],
+        "actionProps": [],
+        "promptPropContract": {
+          "description": "optional string or binding",
+          "message": "non-empty string or binding",
+          "showIcon": "optional boolean",
+          "tone": ["error", "info", "success", "warning"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Alert@6.6.0",
+          "vueElement": "element-plus.ElAlert@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Descriptions",
+        "category": "data",
+        "childMode": "none",
+        "description": "Displays authorized labelled fields as a compact detail summary.",
+        "requiredProps": ["ariaLabel", "items"],
+        "semanticProps": ["ariaLabel", "columns", "items", "size"],
+        "bindingProps": ["items"],
+        "actionProps": [],
+        "promptPropContract": {
+          "ariaLabel": "non-empty accessible label",
+          "columns": "optional integer from 1 through 3",
+          "items": [{ "label": "display label", "value": "authorized scalar or binding" }],
+          "size": ["compact", "default"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Descriptions@6.6.0",
+          "vueElement": "element-plus.ElDescriptions@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Divider",
+        "category": "layout",
+        "childMode": "none",
+        "description": "Separates semantic regions with an optional portable label.",
+        "requiredProps": [],
+        "semanticProps": ["label", "orientation"],
+        "bindingProps": ["label"],
+        "actionProps": [],
+        "promptPropContract": {
+          "label": "optional string or binding",
+          "orientation": ["center", "left", "right"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Divider@6.6.0",
+          "vueElement": "element-plus.ElDivider@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "EmptyState",
+        "category": "feedback",
+        "childMode": "single",
+        "description": "Explains an empty authorized result and may contain one pre-registered recovery Action.",
+        "requiredProps": ["child", "description"],
+        "semanticProps": ["child", "description", "imageTone"],
+        "bindingProps": ["description"],
+        "actionProps": [],
+        "promptPropContract": {
+          "description": "non-empty string or binding",
+          "imageTone": ["default", "simple"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Empty@6.6.0",
+          "vueElement": "element-plus.ElEmpty@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Grid",
+        "category": "layout",
+        "childMode": "list",
+        "description": "Places semantic children in a responsive bounded grid without exposing CSS or native breakpoints.",
+        "requiredProps": ["children", "columns"],
+        "semanticProps": ["children", "columns", "gap"],
+        "bindingProps": ["children"],
+        "actionProps": [],
+        "promptPropContract": {
+          "columns": "integer from 1 through 4",
+          "gap": ["compact", "default", "relaxed"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Row+Col@6.6.0",
+          "vueElement": "element-plus.ElRow+ElCol@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Image",
+        "category": "content",
+        "childMode": "none",
+        "description": "Displays one authorized asset reference; the model cannot provide an arbitrary URL.",
+        "requiredProps": ["alt", "assetRef"],
+        "semanticProps": ["alt", "assetRef", "fit", "ratio"],
+        "bindingProps": ["assetRef"],
+        "actionProps": [],
+        "promptPropContract": {
+          "alt": "non-empty accessible string or explicitly decorative empty string",
+          "assetRef": "authorized asset reference binding",
+          "fit": ["contain", "cover"],
+          "ratio": ["1:1", "4:3", "16:9"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Image@6.6.0",
+          "vueElement": "element-plus.ElImage@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Money",
+        "category": "data",
+        "childMode": "none",
+        "description": "Displays an authorized monetary amount with explicit currency and presentation emphasis.",
+        "requiredProps": ["amount", "currency"],
+        "semanticProps": ["amount", "currency", "emphasis", "label"],
+        "bindingProps": ["amount", "currency", "label"],
+        "actionProps": [],
+        "promptPropContract": {
+          "amount": "minor-unit integer or binding",
+          "currency": "ISO-4217 currency string or binding",
+          "emphasis": ["normal", "strong"],
+          "label": "optional string or binding"
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Statistic@6.6.0",
+          "vueElement": "element-plus.ElStatistic@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "NumberStepper",
+        "category": "input",
+        "childMode": "none",
+        "description": "Edits a bounded numeric draft value such as quantity without invoking business logic.",
+        "requiredProps": ["label", "max", "min", "value"],
+        "semanticProps": [
+          "fieldKey",
+          "formId",
+          "label",
+          "max",
+          "min",
+          "required",
+          "step",
+          "validationErrors",
+          "value"
+        ],
+        "bindingProps": ["value"],
+        "actionProps": [],
+        "promptPropContract": {
+          "fieldKey": "stable field identity required together with formId",
+          "formId": "stable form identity required together with fieldKey",
+          "label": "non-empty string",
+          "max": "finite number",
+          "min": "finite number",
+          "required": "optional boolean",
+          "step": "optional positive number",
+          "validationErrors": "optional string array",
+          "value": "number binding"
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.InputNumber@6.6.0",
+          "vueElement": "element-plus.ElInputNumber@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Progress",
+        "category": "feedback",
+        "childMode": "none",
+        "description": "Displays bounded progress from an authorized value without implying business completion.",
+        "requiredProps": ["percent"],
+        "semanticProps": ["label", "percent", "status"],
+        "bindingProps": ["label", "percent"],
+        "actionProps": [],
+        "promptPropContract": {
+          "label": "optional string or binding",
+          "percent": "number from 0 through 100 or binding",
+          "status": ["active", "error", "normal", "success"]
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Progress@6.6.0",
+          "vueElement": "element-plus.ElProgress@2.14.4"
+        }
+      },
+      {
+        "capabilityId": "Result",
+        "category": "feedback",
+        "childMode": "single",
+        "description": "Displays a server-authorized outcome summary and may contain one pre-registered next Action.",
+        "requiredProps": ["child", "status", "title"],
+        "semanticProps": ["child", "status", "subtitle", "title"],
+        "bindingProps": ["subtitle", "title"],
+        "actionProps": [],
+        "promptPropContract": {
+          "status": ["error", "info", "success", "warning"],
+          "subtitle": "optional string or binding",
+          "title": "non-empty string or binding"
+        },
+        "rendererTargets": {
+          "reactAntd": "antd.Result@6.6.0",
+          "vueElement": "element-plus.ElResult@2.14.4"
+        }
+      }
+    ],
+    "security": {
+      "networkAccess": false,
+      "browserStorage": false,
+      "localFunctionCalls": false,
+      "nativeAntdProps": false,
+      "actionExecution": "standard_event_only"
+    }
+  }
+}

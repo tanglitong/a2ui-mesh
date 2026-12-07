@@ -1,0 +1,74 @@
+{
+  "ref": "urn:a2ui-mesh:fixture:wire-a-fixed-recipe:1",
+  "payloadDigest": "317eb596d3adf2e018fb91800a8fea4152cc7e3f73e0e300310cd129f4b56fb4",
+  "payload": {
+    "fixtureVersion": "1",
+    "fixtureId": "wire-a-fixed-recipe",
+    "wireVersion": "v0.9",
+    "catalogId": "urn:a2ui-mesh:catalog:react-antd:wire-a:1",
+    "surfaceId": "wire-a-surface",
+    "rootComponentId": "root",
+    "messages": [
+      {
+        "version": "v0.9",
+        "createSurface": {
+          "surfaceId": "wire-a-surface",
+          "catalogId": "urn:a2ui-mesh:catalog:react-antd:wire-a:1",
+          "sendDataModel": false
+        }
+      },
+      {
+        "version": "v0.9",
+        "updateComponents": {
+          "surfaceId": "wire-a-surface",
+          "components": [
+            {
+              "id": "root",
+              "component": "Column",
+              "children": ["title", "summary", "continue"]
+            },
+            {
+              "id": "title",
+              "component": "Text",
+              "text": {
+                "path": "/title"
+              },
+              "variant": "h3"
+            },
+            {
+              "id": "summary",
+              "component": "Text",
+              "text": {
+                "path": "/summary"
+              },
+              "variant": "body"
+            },
+            {
+              "id": "continue-label",
+              "component": "Text",
+              "text": {
+                "path": "/actionLabel"
+              }
+            },
+            {
+              "id": "continue",
+              "component": "Button",
+              "child": "continue-label",
+              "variant": "primary",
+              "action": {
+                "event": {
+                  "name": "wire.continue",
+                  "context": {
+                    "selection": {
+                      "path": "/selection"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

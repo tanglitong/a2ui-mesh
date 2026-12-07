@@ -1,0 +1,61 @@
+{
+  "evidence": {
+    "evidenceVersion": "1",
+    "assemblyContractRef": "urn:a2ui:view-data-assembly:customer-summary:1",
+    "assemblyContractPayloadDigest": "fe0fbba7643b373dbb7752fd5fb25d83b22ff633325b42398c30f3674da8eb5b",
+    "resolvedProjectIntegrationSet": {
+      "ref": "urn:a2ui:resolved-integration:project-a:1",
+      "payloadDigest": "baf3a16005a7db07bd90c6d16aea68403ec56808f4cf70f4335c2254a46388c4"
+    },
+    "registrationId": "project-a.customer-summary",
+    "scenarioSessionId": "session-failure-1",
+    "orchestrationState": "CUSTOMER_SUMMARY_LOADING",
+    "stateVersion": 1,
+    "platformRunId": "run-failure-1",
+    "attemptId": "assembly-attempt-failure-1",
+    "subjectAuthorizationScopePayloadDigest": "12d505510ef4cc30f1410220850072151fc89cfb4e946d0ec286ff9c1db762b9",
+    "startedAt": "2026-08-13T08:00:00Z",
+    "deadlineAt": "2026-08-13T08:00:02Z",
+    "sealedAt": "2026-08-13T08:00:02Z",
+    "nodeOutcomes": [
+      {
+        "requirementId": "customer",
+        "importance": "required",
+        "status": "timeout",
+        "readExecutionReceipt": {
+          "ref": "urn:a2ui:read-receipt:customer:timeout:1",
+          "payloadDigest": "bc8a9361e223d989d127683d0ed6d2599a1737672b98ec3b931422dfb44ec5b4"
+        }
+      }
+    ],
+    "sourceRevisionSet": {
+      "ref": "urn:a2ui:source-revision-set:failure:1",
+      "payloadDigest": "be9e4f679e2141449b893525ca76329e75709b4bd31eb749debdb4165a7ae9b2"
+    },
+    "effectiveExpiresAt": "2026-08-13T08:05:00Z",
+    "projectionRef": "urn:a2ui:projection:fixed-error:1",
+    "projectionPayloadDigest": "1b250ea199bec73d392caad39d1167d6edc43c81f20edead86eea52c52b94fc1",
+    "viewDataSchemaPayloadDigest": "94e94ae9facb57c1ce44e45aea33813804da42ed22817592972df9601c56d9cf",
+    "resultDisposition": {
+      "mode": "fixed_error",
+      "safeRecipe": {
+        "ref": "urn:a2ui:recipe:safe-read-error:1",
+        "payloadDigest": "7a8682eb4cfb0ad277177bf162e1d842fbf53528edc3bd982df1e92f8baf8b3c"
+      }
+    }
+  },
+  "sourceRevisionSet": {
+    "manifestVersion": "1",
+    "resolvedProjectIntegrationSet": {
+      "ref": "urn:a2ui:resolved-integration:project-a:1",
+      "payloadDigest": "baf3a16005a7db07bd90c6d16aea68403ec56808f4cf70f4335c2254a46388c4"
+    },
+    "assemblyContract": {
+      "ref": "urn:a2ui:view-data-assembly:customer-summary:1",
+      "payloadDigest": "fe0fbba7643b373dbb7752fd5fb25d83b22ff633325b42398c30f3674da8eb5b"
+    },
+    "platformRunId": "run-failure-1",
+    "assemblyAttemptId": "assembly-attempt-failure-1",
+    "entries": []
+  }
+}

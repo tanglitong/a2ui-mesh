@@ -1,0 +1,36 @@
+{
+  "name": "@a2ui-mesh/vue-element",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "pretest": "pnpm --filter @a2ui-mesh/contracts build",
+    "test": "vitest run --root ../.. --config vitest.config.ts packages/vue-element/src tests/x0 --coverage.include='packages/vue-element/src/**/*.ts' --coverage.reportsDirectory=coverage/vue-element",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@a2ui-mesh/contracts": "workspace:*",
+    "@a2ui-mesh/semantic-catalog": "workspace:*",
+    "@a2ui/web_core": "0.10.6",
+    "element-plus": "2.14.4"
+  },
+  "peerDependencies": {
+    "vue": "3.5.41"
+  },
+  "devDependencies": {
+    "jsdom": "30.0.1",
+    "vue": "3.5.41"
+  }
+}

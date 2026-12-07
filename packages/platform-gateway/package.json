@@ -1,0 +1,29 @@
+{
+  "name": "@a2ui-mesh/platform-gateway",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --root ../.. --config vitest.config.ts packages/platform-gateway/src --coverage.include='packages/platform-gateway/src/**/*.ts' --coverage.reportsDirectory=coverage/platform-gateway"
+  },
+  "dependencies": {
+    "@a2ui-mesh/conversation-runtime": "workspace:*",
+    "@a2ui-mesh/contracts": "workspace:*",
+    "@a2ui-mesh/generative-ui-core": "workspace:*",
+    "@a2ui-mesh/scenario-runtime": "workspace:*"
+  }
+}

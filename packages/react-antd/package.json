@@ -1,0 +1,40 @@
+{
+  "name": "@a2ui-mesh/react-antd",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "pretest": "pnpm --filter @a2ui-mesh/contracts build",
+    "test": "vitest run --root ../.. --config vitest.config.ts packages/react-antd/src tests/x0/renderer-conformance.test.ts --coverage.include='packages/react-antd/src/**/*.ts' --coverage.reportsDirectory=coverage/react-antd",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@a2ui-mesh/contracts": "workspace:*",
+    "@a2ui-mesh/semantic-catalog": "workspace:*",
+    "@a2ui/react": "0.10.2",
+    "@a2ui/web_core": "0.10.6",
+    "antd": "6.6.0"
+  },
+  "peerDependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "jsdom": "30.0.1",
+    "zod": "3.25.76"
+  }
+}

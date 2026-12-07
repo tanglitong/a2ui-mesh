@@ -1,0 +1,14 @@
+{
+  "certifiedRuntimeProfile": {
+    "ref": "urn:a2ui:certified-runtime-profile:react-antd:test:1",
+    "payloadDigest": "fea9ef6fb3693500bb780a407116f6f61a9853b188089f5fd6255967422222ca"
+  },
+  "certifiedEvidence": {
+    "ref": "urn:a2ui:host-component-evidence:project-a.customer-overview.react-antd:1",
+    "payloadDigest": "89884d7cf5a1a88c8f2a4d76c5c62356de6a8cadeeef77c52ac0aaf81275248f"
+  },
+  "selectedEvidence": {
+    "ref": "urn:a2ui:host-component-evidence:substituted:1",
+    "payloadDigest": "89884d7cf5a1a88c8f2a4d76c5c62356de6a8cadeeef77c52ac0aaf81275248f"
+  }
+}

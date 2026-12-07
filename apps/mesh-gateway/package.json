@@ -1,0 +1,27 @@
+{
+  "name": "@a2ui-mesh/mesh-gateway",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/.tsbuildinfo"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "start": "node --enable-source-maps dist/main.js",
+    "test": "vitest run --root ../.. --config vitest.config.ts apps/mesh-gateway/src --coverage.enabled=false",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@a2ui-mesh/contracts": "workspace:*",
+    "@a2ui-mesh/platform-gateway": "workspace:*"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@a2ui-mesh/command-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --root ../.. --config vitest.config.ts packages/command-runtime/src --coverage.include='packages/command-runtime/src/**/*.ts' --coverage.reportsDirectory=coverage/command-runtime",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@a2ui-mesh/contracts": "workspace:*"
+  }
+}

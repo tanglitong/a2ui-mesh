@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a2ui-mesh.local/contracts/generative-ui-v2-catalog.schema.json",
+  "title": "a2ui-mesh Generative UI semantic Catalog authoring source v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ref", "payloadDigest", "payload"],
+  "properties": {
+    "ref": { "type": "string", "pattern": "^urn:a2ui-mesh:semantic-catalog-source:" },
+    "payloadDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "payload": { "$ref": "#/$defs/Payload" }
+  },
+  "$defs": {
+    "StringSet": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "PromptPropContract": {
+      "type": "object",
+      "minProperties": 0,
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "antdProps",
+            "elementProps",
+            "className",
+            "style",
+            "onClick",
+            "pagination"
+          ]
+        }
+      }
+    },
+    "Component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "capabilityId",
+        "category",
+        "childMode",
+        "description",
+        "requiredProps",
+        "semanticProps",
+        "bindingProps",
+        "actionProps",
+        "promptPropContract",
+        "rendererTargets"
+      ],
+      "properties": {
+        "capabilityId": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" },
+        "category": { "enum": ["action", "content", "data", "feedback", "input", "layout"] },
+        "childMode": { "enum": ["none", "single", "list"] },
+        "description": { "type": "string", "minLength": 1 },
+        "requiredProps": { "$ref": "#/$defs/StringSet" },
+        "semanticProps": { "$ref": "#/$defs/StringSet" },
+        "bindingProps": { "$ref": "#/$defs/StringSet" },
+        "actionProps": { "$ref": "#/$defs/StringSet" },
+        "promptPropContract": { "$ref": "#/$defs/PromptPropContract" },
+        "rendererTargets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reactAntd", "vueElement"],
+          "properties": {
+            "reactAntd": { "type": "string", "minLength": 1 },
+            "vueElement": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "Payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalogVersion",
+        "catalogId",
+        "plannedComponentsActivated",
+        "componentOrder",
+        "components",
+        "plannedComponentOrder",
+        "plannedComponents",
+        "security"
+      ],
+      "properties": {
+        "catalogVersion": { "const": "2" },
+        "catalogId": { "type": "string", "minLength": 1 },
+        "plannedComponentsActivated": { "const": true },
+        "componentOrder": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" }
+        },
+        "components": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/Component" }
+        },
+        "plannedComponentOrder": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9]*$" }
+        },
+        "plannedComponents": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": { "$ref": "#/$defs/Component" }
+        },
+        "security": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "networkAccess",
+            "browserStorage",
+            "localFunctionCalls",
+            "nativeAntdProps",
+            "actionExecution"
+          ],
+          "properties": {
+            "networkAccess": { "const": false },
+            "browserStorage": { "const": false },
+            "localFunctionCalls": { "const": false },
+            "nativeAntdProps": { "const": false },
+            "actionExecution": { "const": "standard_event_only" }
+          }
+        }
+      }
+    }
+  }
+}

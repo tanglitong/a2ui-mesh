@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a2ui-mesh.local/contracts/dynamic-v2-provider.schema.json",
+  "title": "a2ui-mesh Dynamic V2 provider and task contracts",
+  "oneOf": [
+    { "$ref": "#/$defs/AgentTurnDecisionCandidate" },
+    { "$ref": "#/$defs/ActiveConversationTaskContext" },
+    { "$ref": "#/$defs/GenerativeUiPlanCandidate" }
+  ],
+  "$defs": {
+    "NonEmptyString": { "type": "string", "minLength": 1 },
+    "Digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "Identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/NonEmptyString" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "AgentClarificationOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["optionId", "label", "value"],
+      "properties": {
+        "optionId": { "$ref": "#/$defs/NonEmptyString" },
+        "label": { "$ref": "#/$defs/NonEmptyString" },
+        "value": { "$ref": "#/$defs/NonEmptyString" }
+      }
+    },
+    "AgentTurnDecisionCandidate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decisionVersion",
+            "kind",
+            "publicQuestion",
+            "missingSlots",
+            "options",
+            "suggestedPresentation"
+          ],
+          "properties": {
+            "decisionVersion": { "const": "1" },
+            "kind": { "const": "clarification" },
+            "publicQuestion": { "$ref": "#/$defs/NonEmptyString" },
+            "missingSlots": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/NonEmptyString" }
+            },
+            "options": {
+              "type": "array",
+              "maxItems": 12,
+              "items": { "$ref": "#/$defs/AgentClarificationOption" }
+            },
+            "suggestedPresentation": { "enum": ["chips", "select", "text"] }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decisionVersion",
+            "kind",
+            "presentationMode",
+            "publicText",
+            "resultSource",
+            "requiresUiPlanning"
+          ],
+          "properties": {
+            "decisionVersion": { "const": "1" },
+            "kind": { "const": "respond" },
+            "presentationMode": { "enum": ["auto", "cards", "list", "statistics", "table"] },
+            "publicText": { "type": "string" },
+            "resultSource": { "enum": ["active_task", "none", "tool_result"] },
+            "requiresUiPlanning": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "ConversationTaskSurfaceActive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surfaceId", "surfaceEpoch", "surfaceRevision", "interactive"],
+      "properties": {
+        "surfaceId": { "$ref": "#/$defs/NonEmptyString" },
+        "surfaceEpoch": { "type": "integer", "minimum": 1 },
+        "surfaceRevision": { "type": "integer", "minimum": 0 },
+        "interactive": { "const": true }
+      }
+    },
+    "ConversationTaskSurfaceReadOnly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surfaceId", "surfaceEpoch", "surfaceRevision", "interactive"],
+      "properties": {
+        "surfaceId": { "$ref": "#/$defs/NonEmptyString" },
+        "surfaceEpoch": { "type": "integer", "minimum": 1 },
+        "surfaceRevision": { "type": "integer", "minimum": 0 },
+        "interactive": { "const": false }
+      }
+    },
+    "TaskContextBaseProperties": {
+      "type": "object",
+      "properties": {
+        "taskContextVersion": { "const": "1" },
+        "taskId": { "$ref": "#/$defs/NonEmptyString" },
+        "capabilityId": { "$ref": "#/$defs/NonEmptyString" },
+        "stateVersion": { "type": "integer", "minimum": 1 },
+        "allowedReadToolIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/NonEmptyString" }
+        },
+        "actionDefinitionIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/NonEmptyString" }
+        },
+        "lastToolInvocation": { "$ref": "#/$defs/Identity" },
+        "lastToolResultProjection": { "$ref": "#/$defs/Identity" },
+        "workflowGuard": { "$ref": "#/$defs/Identity" }
+      }
+    },
+    "ActiveConversationTaskContext": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "taskContextVersion",
+            "taskId",
+            "capabilityId",
+            "stateVersion",
+            "status",
+            "allowedReadToolIds",
+            "actionDefinitionIds"
+          ],
+          "properties": {
+            "taskContextVersion": { "const": "1" },
+            "taskId": { "$ref": "#/$defs/NonEmptyString" },
+            "capabilityId": { "$ref": "#/$defs/NonEmptyString" },
+            "stateVersion": { "type": "integer", "minimum": 1 },
+            "status": { "const": "active" },
+            "allowedReadToolIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/NonEmptyString" }
+            },
+            "actionDefinitionIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/NonEmptyString" }
+            },
+            "lastToolInvocation": { "$ref": "#/$defs/Identity" },
+            "lastToolResultProjection": { "$ref": "#/$defs/Identity" },
+            "workflowGuard": { "$ref": "#/$defs/Identity" },
+            "currentSurface": { "$ref": "#/$defs/ConversationTaskSurfaceActive" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "taskContextVersion",
+            "taskId",
+            "capabilityId",
+            "stateVersion",
+            "status",
+            "allowedReadToolIds",
+            "actionDefinitionIds",
+            "currentSurface",
+            "restoration"
+          ],
+          "properties": {
+            "taskContextVersion": { "const": "1" },
+            "taskId": { "$ref": "#/$defs/NonEmptyString" },
+            "capabilityId": { "$ref": "#/$defs/NonEmptyString" },
+            "stateVersion": { "type": "integer", "minimum": 1 },
+            "status": { "const": "read_only" },
+            "allowedReadToolIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/NonEmptyString" }
+            },
+            "actionDefinitionIds": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/NonEmptyString" }
+            },
+            "lastToolInvocation": { "$ref": "#/$defs/Identity" },
+            "lastToolResultProjection": { "$ref": "#/$defs/Identity" },
+            "workflowGuard": { "$ref": "#/$defs/Identity" },
+            "currentSurface": { "$ref": "#/$defs/ConversationTaskSurfaceReadOnly" },
+            "restoration": { "$ref": "#/$defs/Identity" }
+          }
+        }
+      ]
+    },
+    "GenerativeUiCandidateRepeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["collectionId", "templateLocalKey"],
+      "properties": {
+        "collectionId": { "$ref": "#/$defs/NonEmptyString" },
+        "templateLocalKey": { "$ref": "#/$defs/NonEmptyString" }
+      }
+    },
+    "GenerativeUiCandidateNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["localKey", "capabilityId", "slotId", "semanticKey", "props"],
+      "properties": {
+        "localKey": { "$ref": "#/$defs/NonEmptyString" },
+        "capabilityId": { "$ref": "#/$defs/NonEmptyString" },
+        "slotId": { "$ref": "#/$defs/NonEmptyString" },
+        "semanticKey": { "$ref": "#/$defs/NonEmptyString" },
+        "props": { "type": "object" },
+        "children": {
+          "type": "array",
+          "maxItems": 80,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/NonEmptyString" }
+        },
+        "repeat": { "$ref": "#/$defs/GenerativeUiCandidateRepeat" }
+      }
+    },
+    "GenerativeUiPlanCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["planVersion", "intent", "rootLocalKey", "nodes"],
+      "properties": {
+        "planVersion": { "const": "1" },
+        "intent": { "$ref": "#/$defs/NonEmptyString" },
+        "rootLocalKey": { "$ref": "#/$defs/NonEmptyString" },
+        "nodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 80,
+          "items": { "$ref": "#/$defs/GenerativeUiCandidateNode" }
+        }
+      }
+    }
+  }
+}

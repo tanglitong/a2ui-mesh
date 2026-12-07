@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://a2ui-mesh.local/contracts/dynamic-v2-route.schema.json",
+  "title": "a2ui-mesh Dynamic V2 local route contract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ref", "payloadDigest", "payload"],
+  "properties": {
+    "ref": { "type": "string", "minLength": 1 },
+    "payloadDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "routeVersion",
+        "status",
+        "entrypoint",
+        "taskPolicy",
+        "runStages",
+        "degradation",
+        "topology",
+        "transport",
+        "providerSecurity",
+        "cancellation",
+        "excludedLegacyPaths"
+      ],
+      "properties": {
+        "routeVersion": { "const": "1" },
+        "status": { "const": "activated_for_dynamic_v2_implementation" },
+        "entrypoint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "shortcutPromptsAllowed", "shortcutCarriesRoutingAuthority"],
+          "properties": {
+            "mode": { "const": "single_free_chatbox" },
+            "shortcutPromptsAllowed": { "const": true },
+            "shortcutCarriesRoutingAuthority": { "const": false }
+          }
+        },
+        "taskPolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maxInteractiveTasks",
+            "taskSwitch",
+            "historicalSurfaceMode",
+            "staleActionPolicy"
+          ],
+          "properties": {
+            "maxInteractiveTasks": { "const": 1 },
+            "taskSwitch": { "const": "previous_becomes_read_only" },
+            "historicalSurfaceMode": { "const": "read_only_checkpoint" },
+            "staleActionPolicy": { "const": "fail_closed" }
+          }
+        },
+        "runStages": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true,
+          "prefixItems": [
+            { "const": "understanding" },
+            { "const": "calling_tool" },
+            { "const": "assembling_data" },
+            { "const": "planning_ui" },
+            { "const": "publishing" }
+          ],
+          "items": false
+        },
+        "degradation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["providerMissing", "providerFailed", "candidateRejected"],
+          "properties": {
+            "providerMissing": { "const": "dynamic_model_unavailable" },
+            "providerFailed": { "const": "dynamic_model_failed" },
+            "candidateRejected": { "const": "dynamic_candidate_rejected" }
+          }
+        },
+        "topology": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reactDemo", "demoGateway", "demoBusinessApi"],
+          "properties": {
+            "reactDemo": { "$ref": "#/$defs/Service" },
+            "demoGateway": { "$ref": "#/$defs/Service" },
+            "demoBusinessApi": { "$ref": "#/$defs/Service" }
+          }
+        },
+        "transport": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["hostToGateway", "gatewayToBusiness", "gatewayToProvider"],
+          "properties": {
+            "hostToGateway": { "const": "http_sse" },
+            "gatewayToBusiness": { "const": "http_json" },
+            "gatewayToProvider": { "const": "openai_compatible_https" }
+          }
+        },
+        "providerSecurity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["credentialLocation", "frontendAccess", "logging", "fixturePolicy"],
+          "properties": {
+            "credentialLocation": { "const": "gateway_environment_only" },
+            "frontendAccess": { "const": "forbidden" },
+            "logging": { "const": "redacted" },
+            "fixturePolicy": { "const": "no_real_credentials" }
+          }
+        },
+        "cancellation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["scope", "businessRollback"],
+          "properties": {
+            "scope": { "const": "current_run_only" },
+            "businessRollback": { "const": "never_implied" }
+          }
+        },
+        "excludedLegacyPaths": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": { "enum": ["business_search_regex_planner", "scenario_menu_router", "constrained_planner"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host", "port", "responsibility"],
+      "properties": {
+        "host": { "const": "127.0.0.1" },
+        "port": { "enum": [4173, 8787, 8788] },
+        "responsibility": {
+          "enum": ["host_sdk_chatbox_renderer", "orchestration_provider_sse", "traditional_business_rest_api"]
+        }
+      }
+    }
+  }
+}

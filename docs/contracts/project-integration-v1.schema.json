@@ -1,0 +1,1799 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:a2ui:project-integration:v1",
+  "title": "A2UI Project Integration Contract v1",
+  "description": "Machine-readable design contract for Business Ports, READ assembly and host component extensions. It is not Runtime implementation or development authorization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractVersion",
+    "bundleId",
+    "partition",
+    "projectId",
+    "registrationId",
+    "scenarioRelease",
+    "semanticValidatorProfile",
+    "businessPortContracts",
+    "businessPortBindings",
+    "viewDataAssemblies",
+    "hostComponentExtensions",
+    "runtimePluginManifests",
+    "hostComponentConformanceEvidence",
+    "componentScenarioBindings",
+    "validationMode"
+  ],
+  "properties": {
+    "contractVersion": { "const": "1" },
+    "bundleId": { "$ref": "#/$defs/Id" },
+    "partition": { "$ref": "#/$defs/TenantPartitionKey" },
+    "projectId": { "$ref": "#/$defs/Id" },
+    "registrationId": { "$ref": "#/$defs/Id" },
+    "scenarioRelease": { "$ref": "#/$defs/ArtifactIdentity" },
+    "semanticValidatorProfile": { "$ref": "#/$defs/ArtifactIdentity" },
+    "businessPortContracts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/BusinessPortContractArtifact" }
+    },
+    "businessPortBindings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/BusinessPortBindingArtifact" }
+    },
+    "viewDataAssemblies": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/ViewDataAssemblyContractArtifact" }
+    },
+    "hostComponentExtensions": {
+      "type": "array",
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/HostComponentExtensionArtifact" }
+    },
+    "runtimePluginManifests": {
+      "type": "array",
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/RuntimePluginArtifactManifestArtifact" }
+    },
+    "hostComponentConformanceEvidence": {
+      "type": "array",
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/HostComponentConformanceEvidenceArtifact" }
+    },
+    "componentScenarioBindings": {
+      "type": "array",
+      "maxItems": 64,
+      "items": { "$ref": "#/$defs/ComponentScenarioBindingArtifact" }
+    },
+    "validationMode": { "const": "fail_closed" }
+  },
+  "x-semantic-invariants": [
+    "all IDs are unique within their artifact family",
+    "every ref and payloadDigest pair resolves to exactly one immutable artifact",
+    "every BusinessPortBinding resolves to one BusinessPortContract with the same digest",
+    "every Gateway assembly requirement resolves to a READ BusinessPortContract",
+    "assembly dependency graphs are acyclic and dependencies equal all read_output sources",
+    "parallel assemblies contain no dependencies",
+    "resultSlot values are unique within an assembly",
+    "snapshot consistency groups use compatible issue and consume semantics",
+    "required failures never produce normal ViewData and optional failures use typed absence",
+    "one user Action never dispatches multiple independent COMMAND ports",
+    "component slots map uniquely to declared Recipe bindings and Action definitions",
+    "v1 host_only extensions contain exactly one renderer adapter and never imply cross-renderer portability",
+    "all extension, adapter, runtime plugin manifest and conformance evidence identities are members of the resolved Release and CertifiedRuntimeProfile",
+    "fixture registry snapshots carry the exact runtime package bytes, dependency lock and SBOM required to reproduce runtime plugin closure without external registry state",
+    "certified host component membership matches extension, adapter, runtime plugin, catalog runtime, compiler target, conformance evidence and fixture set by both ref and digest",
+    "bundle, component binding, registration and resolved context partitions are exactly equal",
+    "node cache, timeout and retry policies never exceed their BusinessPortContract capability",
+    "every read execution receipt binds the exact integration set, requirement, port, environment binding, input, authorization and tool call that produced it",
+    "gateway evidence outcomes exactly cover requirements and bind the matching read execution receipts",
+    "source revision set entries exactly cover the successful or typed-absence outcomes used to produce ViewData",
+    "snapshot consumers bind the exact producer token identity and token schema",
+    "each retry fits within both node and assembly absolute deadlines",
+    "view data expiry equals assembly evidence expiry and checkpoint expiry never exceeds it"
+  ],
+  "$defs": {
+    "Id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@/-]{0,127}$"
+    },
+    "Version": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "Digest": {
+      "type": "string",
+      "pattern": "^(?:sha256:)?[a-f0-9]{64}$"
+    },
+    "ArtifactRef": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:[^\\s]{1,511}$"
+    },
+    "ArtifactIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "TenantPartitionKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["organizationId", "projectId", "environment", "tenantId"],
+      "properties": {
+        "organizationId": { "$ref": "#/$defs/Id" },
+        "projectId": { "$ref": "#/$defs/Id" },
+        "environment": { "enum": ["development", "test", "production"] },
+        "tenantId": { "$ref": "#/$defs/Id" }
+      }
+    },
+    "BusinessPortContractArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/BusinessPortContract" }
+      }
+    },
+    "BusinessPortBindingArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/BusinessPortBinding" }
+      }
+    },
+    "ViewDataAssemblyContractArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/ViewDataAssemblyContract" }
+      }
+    },
+    "HostComponentExtensionArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/HostComponentExtension" }
+      }
+    },
+    "RuntimePluginArtifactManifestArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/RuntimePluginArtifactManifest" }
+      }
+    },
+    "HostComponentConformanceEvidenceArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/HostComponentConformanceEvidence" }
+      }
+    },
+    "ComponentScenarioBindingArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/ComponentScenarioBinding" }
+      }
+    },
+    "JsonPointer": {
+      "type": "string",
+      "pattern": "^(?:|/(?:[^~/]|~0|~1)*)*$"
+    },
+    "NonRootJsonPointer": {
+      "type": "string",
+      "pattern": "^/(?:[^~/]|~0|~1)+(?:/(?:[^~/]|~0|~1)+)*$"
+    },
+    "Owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["teamId", "serviceOwnerId"],
+      "properties": {
+        "teamId": { "$ref": "#/$defs/Id" },
+        "serviceOwnerId": { "$ref": "#/$defs/Id" }
+      }
+    },
+    "ProjectIntegrationSemanticValidatorProfilePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profileVersion",
+        "validatorId",
+        "validatorVersion",
+        "canonicalization",
+        "digestAlgorithm",
+        "invariantIds"
+      ],
+      "properties": {
+        "profileVersion": { "const": "1" },
+        "validatorId": { "const": "a2ui.project-integration" },
+        "validatorVersion": { "$ref": "#/$defs/Version" },
+        "canonicalization": { "const": "RFC8785_JCS" },
+        "digestAlgorithm": { "const": "SHA-256" },
+        "invariantIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/Id" }
+        }
+      }
+    },
+    "ProjectIntegrationValidationSuiteManifestPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["suiteVersion", "suiteId", "contractSchema", "semanticValidatorProfile", "ordering", "cases"],
+      "properties": {
+        "suiteVersion": { "const": "1" },
+        "suiteId": { "$ref": "#/$defs/Id" },
+        "contractSchema": { "$ref": "#/$defs/ArtifactIdentity" },
+        "semanticValidatorProfile": { "$ref": "#/$defs/ArtifactIdentity" },
+        "ordering": { "const": "case_id_ascending" },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["caseId", "fixturePath", "fixtureFileSha256", "schemaTarget", "schemaExpectation", "semanticExpectation", "reasonCode"],
+            "properties": {
+              "caseId": { "$ref": "#/$defs/Id" },
+              "fixturePath": { "type": "string", "pattern": "^fixtures/[A-Za-z0-9._-]+\\.json$" },
+              "fixtureFileSha256": { "$ref": "#/$defs/Digest" },
+              "registrySnapshotPath": { "type": "string", "pattern": "^fixtures/[A-Za-z0-9._-]+\\.json$" },
+              "registrySnapshotFileSha256": { "$ref": "#/$defs/Digest" },
+              "schemaTarget": { "enum": ["project_bundle", "assembly_evidence", "assembly_failure", "binding_partition", "read_execution_receipt", "source_revision_set", "runtime_plugin_manifest", "runtime_plugin_package_closure", "host_component_registry_snapshot", "host_evidence_membership", "host_action_injection", "component_binding_propagation", "expiry_chain"] },
+              "schemaExpectation": { "enum": ["pass", "fail"] },
+              "semanticExpectation": { "enum": ["pass", "fail", "not_run"] },
+              "reasonCode": { "$ref": "#/$defs/Id" }
+            },
+            "dependentRequired": {
+              "registrySnapshotPath": ["registrySnapshotFileSha256"],
+              "registrySnapshotFileSha256": ["registrySnapshotPath"]
+            }
+          }
+        }
+      }
+    },
+    "ProjectIntegrationValidationSuiteManifestArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/ProjectIntegrationValidationSuiteManifestPayload" }
+      }
+    },
+    "ProjectIntegrationSemanticValidatorProfileArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/ProjectIntegrationSemanticValidatorProfilePayload" }
+      }
+    },
+    "ResolvedComponentScenarioBindingSetPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["setVersion", "partition", "registrationId", "scenarioRelease", "bindings"],
+      "properties": {
+        "setVersion": { "const": "1" },
+        "partition": { "$ref": "#/$defs/TenantPartitionKey" },
+        "registrationId": { "$ref": "#/$defs/Id" },
+        "scenarioRelease": { "$ref": "#/$defs/ArtifactIdentity" },
+        "bindings": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["componentScenarioBinding", "extensionContract", "runtimePluginManifest", "conformanceEvidence"],
+            "properties": {
+              "componentScenarioBinding": { "$ref": "#/$defs/ArtifactIdentity" },
+              "extensionContract": { "$ref": "#/$defs/ArtifactIdentity" },
+              "runtimePluginManifest": { "$ref": "#/$defs/ArtifactIdentity" },
+              "conformanceEvidence": { "$ref": "#/$defs/ArtifactIdentity" }
+            }
+          }
+        }
+      }
+    },
+    "ResolvedProjectIntegrationSetPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "setVersion",
+        "partition",
+        "registrationId",
+        "scenarioRelease",
+        "semanticValidatorProfile",
+        "businessPortContracts",
+        "businessPortBindings",
+        "viewDataAssemblies",
+        "resolvedComponentScenarioBindingSet"
+      ],
+      "properties": {
+        "setVersion": { "const": "1" },
+        "partition": { "$ref": "#/$defs/TenantPartitionKey" },
+        "registrationId": { "$ref": "#/$defs/Id" },
+        "scenarioRelease": { "$ref": "#/$defs/ArtifactIdentity" },
+        "semanticValidatorProfile": { "$ref": "#/$defs/ArtifactIdentity" },
+        "businessPortContracts": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/ArtifactIdentity" } },
+        "businessPortBindings": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/ArtifactIdentity" } },
+        "viewDataAssemblies": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/ArtifactIdentity" } },
+        "resolvedComponentScenarioBindingSet": { "$ref": "#/$defs/ArtifactIdentity" }
+      }
+    },
+    "FixtureActionDefinitionRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actionDefinition", "actionId", "profile", "contextSchema"],
+      "properties": {
+        "actionDefinition": { "$ref": "#/$defs/ArtifactIdentity" },
+        "actionId": { "$ref": "#/$defs/Id" },
+        "profile": { "$ref": "#/$defs/StandardActionProfile" },
+        "contextSchema": { "$ref": "#/$defs/ArtifactIdentity" }
+      }
+    },
+    "FixtureExpansionTemplateRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expansionTemplate", "componentExtension", "actionInjections"],
+      "properties": {
+        "expansionTemplate": { "$ref": "#/$defs/ArtifactIdentity" },
+        "componentExtension": { "$ref": "#/$defs/ArtifactIdentity" },
+        "actionInjections": {
+          "type": "array",
+          "maxItems": 16,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["slotId", "actionId", "actionDefinition"],
+            "properties": {
+              "slotId": { "$ref": "#/$defs/Id" },
+              "actionId": { "$ref": "#/$defs/Id" },
+              "actionDefinition": { "$ref": "#/$defs/ArtifactIdentity" }
+            }
+          }
+        }
+      }
+    },
+    "FixtureRuntimePackageFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "mediaType", "byteLength", "sha256", "contentBase64"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$" },
+        "mediaType": { "type": "string", "minLength": 1, "maxLength": 127 },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 1048576 },
+        "sha256": { "$ref": "#/$defs/Digest" },
+        "contentBase64": { "type": "string", "minLength": 1, "maxLength": 2097152, "pattern": "^[A-Za-z0-9+/]+={0,2}$" }
+      }
+    },
+    "FixtureRuntimePackagePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["packageVersion", "files"],
+      "properties": {
+        "packageVersion": { "const": "1" },
+        "files": { "type": "array", "minItems": 1, "maxItems": 64, "items": { "$ref": "#/$defs/FixtureRuntimePackageFile" } }
+      }
+    },
+    "FixtureRuntimePackageArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/FixtureRuntimePackagePayload" }
+      }
+    },
+    "FixtureDependencyLockArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["lockVersion", "dependencies"],
+          "properties": {
+            "lockVersion": { "const": "1" },
+            "dependencies": {
+              "type": "array",
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "version", "integrity"],
+                "properties": {
+                  "name": { "$ref": "#/$defs/Id" },
+                  "version": { "$ref": "#/$defs/Version" },
+                  "integrity": { "$ref": "#/$defs/Digest" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "FixtureSbomArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sbomVersion", "format", "components"],
+          "properties": {
+            "sbomVersion": { "const": "1" },
+            "format": { "const": "cyclonedx_json" },
+            "components": {
+              "type": "array",
+              "maxItems": 64,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "version"],
+                "properties": {
+                  "name": { "$ref": "#/$defs/Id" },
+                  "version": { "$ref": "#/$defs/Version" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "FixtureCatalogRuntimeRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalogRuntimeIdentity", "rendererTarget", "catalogId", "catalogDigest", "rendererProfileDigest", "runtimePluginManifest"],
+      "properties": {
+        "catalogRuntimeIdentity": { "$ref": "#/$defs/ArtifactIdentity" },
+        "rendererTarget": { "enum": ["react_antd", "vue_element"] },
+        "catalogId": { "$ref": "#/$defs/Id" },
+        "catalogDigest": { "$ref": "#/$defs/Digest" },
+        "rendererProfileDigest": { "$ref": "#/$defs/Digest" },
+        "runtimePluginManifest": { "$ref": "#/$defs/ArtifactIdentity" }
+      }
+    },
+    "FixtureCompilerTargetRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["compilerTarget", "catalogRuntimeIdentity", "runtimePluginManifest", "compilerArtifact", "compilerVersion"],
+      "properties": {
+        "compilerTarget": { "$ref": "#/$defs/ArtifactIdentity" },
+        "catalogRuntimeIdentity": { "$ref": "#/$defs/ArtifactIdentity" },
+        "runtimePluginManifest": { "$ref": "#/$defs/ArtifactIdentity" },
+        "compilerArtifact": { "$ref": "#/$defs/ArtifactIdentity" },
+        "compilerVersion": { "$ref": "#/$defs/Version" }
+      }
+    },
+    "FixtureRuntimeProfileRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["profileVersion", "profileId", "rendererProfileDigest", "certifiedHostComponentExtensions"],
+          "properties": {
+            "profileVersion": { "const": "1" },
+            "profileId": { "$ref": "#/$defs/Id" },
+            "rendererProfileDigest": { "$ref": "#/$defs/Digest" },
+            "certifiedHostComponentExtensions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["extensionContract", "rendererAdapterArtifact", "runtimePluginManifest", "catalogRuntimeIdentity", "compilerTarget", "conformanceEvidence", "fixtureSet"],
+                "properties": {
+                  "extensionContract": { "$ref": "#/$defs/ArtifactIdentity" },
+                  "rendererAdapterArtifact": { "$ref": "#/$defs/ArtifactIdentity" },
+                  "runtimePluginManifest": { "$ref": "#/$defs/ArtifactIdentity" },
+                  "catalogRuntimeIdentity": { "$ref": "#/$defs/ArtifactIdentity" },
+                  "compilerTarget": { "$ref": "#/$defs/ArtifactIdentity" },
+                  "conformanceEvidence": { "$ref": "#/$defs/ArtifactIdentity" },
+                  "fixtureSet": { "$ref": "#/$defs/ArtifactIdentity" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "FixtureClientInstallationRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clientCapabilityDeclaration", "rendererTarget", "certifiedRuntimeProfile", "runtimePluginManifest", "catalogRuntimeIdentity", "compilerTarget"],
+      "properties": {
+        "clientCapabilityDeclaration": { "$ref": "#/$defs/ArtifactIdentity" },
+        "rendererTarget": { "enum": ["react_antd", "vue_element"] },
+        "certifiedRuntimeProfile": { "$ref": "#/$defs/ArtifactIdentity" },
+        "runtimePluginManifest": { "$ref": "#/$defs/ArtifactIdentity" },
+        "catalogRuntimeIdentity": { "$ref": "#/$defs/ArtifactIdentity" },
+        "compilerTarget": { "$ref": "#/$defs/ArtifactIdentity" }
+      }
+    },
+    "HostComponentFixtureRegistrySnapshotPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshotVersion", "partition", "registrationId", "scenarioRelease", "componentScenarioBinding", "actionDefinitions", "expansionTemplates", "runtimePackages", "dependencyLocks", "sboms", "catalogRuntimeIdentities", "compilerTargets", "certifiedRuntimeProfiles", "clientInstallations"],
+      "properties": {
+        "snapshotVersion": { "const": "1" },
+        "partition": { "$ref": "#/$defs/TenantPartitionKey" },
+        "registrationId": { "$ref": "#/$defs/Id" },
+        "scenarioRelease": { "$ref": "#/$defs/ArtifactIdentity" },
+        "componentScenarioBinding": { "$ref": "#/$defs/ArtifactIdentity" },
+        "actionDefinitions": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "$ref": "#/$defs/FixtureActionDefinitionRecord" } },
+        "expansionTemplates": { "type": "array", "minItems": 1, "maxItems": 32, "items": { "$ref": "#/$defs/FixtureExpansionTemplateRecord" } },
+        "runtimePackages": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/$defs/FixtureRuntimePackageArtifact" } },
+        "dependencyLocks": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/$defs/FixtureDependencyLockArtifact" } },
+        "sboms": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/$defs/FixtureSbomArtifact" } },
+        "catalogRuntimeIdentities": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/$defs/FixtureCatalogRuntimeRecord" } },
+        "compilerTargets": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/$defs/FixtureCompilerTargetRecord" } },
+        "certifiedRuntimeProfiles": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/$defs/FixtureRuntimeProfileRecord" } },
+        "clientInstallations": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "#/$defs/FixtureClientInstallationRecord" } }
+      }
+    },
+    "HostComponentFixtureRegistrySnapshotArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/HostComponentFixtureRegistrySnapshotPayload" }
+      }
+    },
+    "ComponentBindingPropagationFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resolvedSet", "validatedUiPlan", "validatedCompileInput", "resolvedScenarioRelease", "checkpoint"],
+      "properties": {
+        "resolvedSet": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ref", "payloadDigest", "payload"],
+          "properties": {
+            "ref": { "$ref": "#/$defs/ArtifactRef" },
+            "payloadDigest": { "$ref": "#/$defs/Digest" },
+            "payload": { "$ref": "#/$defs/ResolvedComponentScenarioBindingSetPayload" }
+          }
+        },
+        "validatedUiPlan": { "$ref": "#/$defs/ComponentBindingPropagationConsumer" },
+        "validatedCompileInput": { "$ref": "#/$defs/ComponentBindingPropagationConsumer" },
+        "resolvedScenarioRelease": { "$ref": "#/$defs/ComponentBindingPropagationConsumer" },
+        "checkpoint": { "$ref": "#/$defs/ComponentBindingPropagationConsumer" }
+      }
+    },
+    "ComponentBindingPropagationConsumer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["partition", "registrationId", "scenarioRelease", "resolvedComponentScenarioBindingSet"],
+      "properties": {
+        "partition": { "$ref": "#/$defs/TenantPartitionKey" },
+        "registrationId": { "$ref": "#/$defs/Id" },
+        "scenarioRelease": { "$ref": "#/$defs/ArtifactIdentity" },
+        "resolvedComponentScenarioBindingSet": { "$ref": "#/$defs/ArtifactIdentity" }
+      }
+    },
+    "HostActionInjectionEvidenceFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["componentActionMapping", "templateActionInjection", "registeredAction"],
+      "properties": {
+        "componentActionMapping": { "$ref": "#/$defs/ActionMapping" },
+        "templateActionInjection": { "$ref": "#/$defs/ActionMapping" },
+        "registeredAction": { "$ref": "#/$defs/FixtureActionDefinitionRecord" }
+      }
+    },
+    "HostEvidenceMembershipFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["certifiedRuntimeProfile", "certifiedEvidence", "selectedEvidence"],
+      "properties": {
+        "certifiedRuntimeProfile": { "$ref": "#/$defs/ArtifactIdentity" },
+        "certifiedEvidence": { "$ref": "#/$defs/ArtifactIdentity" },
+        "selectedEvidence": { "$ref": "#/$defs/ArtifactIdentity" }
+      }
+    },
+    "RuntimePluginPackageClosureFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["runtimePluginManifest", "runtimePackage", "dependencyLock", "sbom"],
+      "properties": {
+        "runtimePluginManifest": { "$ref": "#/$defs/RuntimePluginArtifactManifest" },
+        "runtimePackage": { "$ref": "#/$defs/FixtureRuntimePackageArtifact" },
+        "dependencyLock": { "$ref": "#/$defs/FixtureDependencyLockArtifact" },
+        "sbom": { "$ref": "#/$defs/FixtureSbomArtifact" }
+      }
+    },
+    "NoStoreCache": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": { "mode": { "const": "no_store" } }
+    },
+    "SubjectPrivateCache": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "maxAgeMs", "reauthorizeOnHit", "staleIfError"],
+      "properties": {
+        "mode": { "const": "subject_private_revalidate" },
+        "maxAgeMs": { "type": "integer", "minimum": 1, "maximum": 300000 },
+        "reauthorizeOnHit": { "const": true },
+        "staleIfError": { "const": false }
+      }
+    },
+    "SnapshotTokenNone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode"],
+      "properties": { "mode": { "const": "none" } }
+    },
+    "SnapshotTokenCapability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "tokenSchema"],
+      "properties": {
+        "mode": { "enum": ["issue", "consume", "issue_and_consume"] },
+        "tokenSchema": { "$ref": "#/$defs/ArtifactIdentity" }
+      }
+    },
+    "ReadSemantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sideEffectFree",
+        "sameInputRetrySafe",
+        "maxAttempts",
+        "sourcePosition",
+        "snapshotToken",
+        "cacheCapability"
+      ],
+      "properties": {
+        "sideEffectFree": { "const": true },
+        "sameInputRetrySafe": { "const": true },
+        "maxAttempts": { "type": "integer", "minimum": 1, "maximum": 2 },
+        "sourcePosition": { "enum": ["revision", "snapshot_token", "observed_only"] },
+        "snapshotToken": {
+          "oneOf": [
+            { "$ref": "#/$defs/SnapshotTokenNone" },
+            { "$ref": "#/$defs/SnapshotTokenCapability" }
+          ]
+        },
+        "cacheCapability": {
+          "oneOf": [
+            { "$ref": "#/$defs/NoStoreCache" },
+            { "$ref": "#/$defs/SubjectPrivateCache" }
+          ]
+        }
+      }
+    },
+    "BusinessPortContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "portId",
+        "portVersion",
+        "toolId",
+        "effect",
+        "executionBoundary",
+        "inputSchema",
+        "outputSchema",
+        "errorSchema",
+        "authorizationPolicy",
+        "dataAccessPolicy",
+        "owner",
+        "maxAttemptDurationMs",
+        "maxResponseBytes",
+        "maxRecords"
+      ],
+      "properties": {
+        "contractVersion": { "const": "1" },
+        "portId": { "$ref": "#/$defs/Id" },
+        "portVersion": { "$ref": "#/$defs/Version" },
+        "toolId": { "$ref": "#/$defs/Id" },
+        "effect": { "enum": ["READ", "COMMAND"] },
+        "executionBoundary": { "enum": ["STANDARD", "TRUSTED_SERVICE"] },
+        "inputSchema": { "$ref": "#/$defs/ArtifactIdentity" },
+        "outputSchema": { "$ref": "#/$defs/ArtifactIdentity" },
+        "errorSchema": { "$ref": "#/$defs/ArtifactIdentity" },
+        "authorizationPolicy": { "$ref": "#/$defs/ArtifactIdentity" },
+        "dataAccessPolicy": { "$ref": "#/$defs/ArtifactIdentity" },
+        "owner": { "$ref": "#/$defs/Owner" },
+        "maxAttemptDurationMs": { "type": "integer", "minimum": 1, "maximum": 30000 },
+        "maxResponseBytes": { "type": "integer", "minimum": 1, "maximum": 10485760 },
+        "maxRecords": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "resultKind": { "enum": ["business_data", "view_data"] },
+        "readSemantics": { "$ref": "#/$defs/ReadSemantics" },
+        "transactionOwner": { "const": "business_system" },
+        "clientSideFanoutAllowed": { "const": false },
+        "idempotencyContract": { "$ref": "#/$defs/ArtifactIdentity" },
+        "queryByBusinessCommandIdContract": { "$ref": "#/$defs/ArtifactIdentity" },
+        "unknownOutcomePolicy": { "const": "reconcile_same_business_command_id" }
+      },
+      "oneOf": [
+        {
+          "required": ["resultKind", "readSemantics"],
+          "properties": {
+            "effect": { "const": "READ" },
+            "transactionOwner": false,
+            "clientSideFanoutAllowed": false,
+            "idempotencyContract": false,
+            "queryByBusinessCommandIdContract": false,
+            "unknownOutcomePolicy": false
+          }
+        },
+        {
+          "required": [
+            "transactionOwner",
+            "clientSideFanoutAllowed",
+            "idempotencyContract",
+            "queryByBusinessCommandIdContract",
+            "unknownOutcomePolicy"
+          ],
+          "properties": {
+            "effect": { "const": "COMMAND" },
+            "resultKind": false,
+            "readSemantics": false
+          }
+        }
+      ]
+    },
+    "RemoteBusinessPortBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingVersion",
+        "bindingId",
+        "partition",
+        "registrationId",
+        "environment",
+        "portContractRef",
+        "portContractPayloadDigest",
+        "connector",
+        "endpointRef",
+        "credentialRef",
+        "audience",
+        "transportContract",
+        "requestProjection",
+        "responseProjection"
+      ],
+      "properties": {
+        "bindingVersion": { "const": "1" },
+        "bindingId": { "$ref": "#/$defs/Id" },
+        "partition": { "$ref": "#/$defs/TenantPartitionKey" },
+        "registrationId": { "$ref": "#/$defs/Id" },
+        "environment": { "$ref": "#/$defs/Id" },
+        "portContractRef": { "$ref": "#/$defs/ArtifactRef" },
+        "portContractPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "connector": { "const": "versioned_remote_bff" },
+        "endpointRef": {
+          "type": "string",
+          "pattern": "^service-registry://[A-Za-z0-9][A-Za-z0-9._/-]{0,255}$"
+        },
+        "credentialRef": {
+          "type": "string",
+          "pattern": "^secret://[A-Za-z0-9][A-Za-z0-9._/-]{0,255}$"
+        },
+        "audience": { "$ref": "#/$defs/Id" },
+        "transportContract": { "$ref": "#/$defs/ArtifactIdentity" },
+        "requestProjection": { "$ref": "#/$defs/ArtifactIdentity" },
+        "responseProjection": { "$ref": "#/$defs/ArtifactIdentity" }
+      }
+    },
+    "InProcessBusinessPortBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingVersion",
+        "bindingId",
+        "partition",
+        "registrationId",
+        "environment",
+        "portContractRef",
+        "portContractPayloadDigest",
+        "connector",
+        "adapterArtifact",
+        "certifiedRuntimeProfilePayloadDigest"
+      ],
+      "properties": {
+        "bindingVersion": { "const": "1" },
+        "bindingId": { "$ref": "#/$defs/Id" },
+        "partition": { "$ref": "#/$defs/TenantPartitionKey" },
+        "registrationId": { "$ref": "#/$defs/Id" },
+        "environment": { "$ref": "#/$defs/Id" },
+        "portContractRef": { "$ref": "#/$defs/ArtifactRef" },
+        "portContractPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "connector": { "const": "certified_in_process" },
+        "adapterArtifact": { "$ref": "#/$defs/ArtifactIdentity" },
+        "certifiedRuntimeProfilePayloadDigest": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "BusinessPortBinding": {
+      "oneOf": [
+        { "$ref": "#/$defs/RemoteBusinessPortBinding" },
+        { "$ref": "#/$defs/InProcessBusinessPortBinding" }
+      ]
+    },
+    "TrustedInputSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "pointer"],
+      "properties": {
+        "kind": { "const": "trusted_input" },
+        "pointer": { "$ref": "#/$defs/JsonPointer" }
+      }
+    },
+    "ReadOutputSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "requirementId", "pointer"],
+      "properties": {
+        "kind": { "const": "read_output" },
+        "requirementId": { "$ref": "#/$defs/Id" },
+        "pointer": { "$ref": "#/$defs/JsonPointer" }
+      }
+    },
+    "SnapshotTokenSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "producerRequirementId", "tokenSchema"],
+      "properties": {
+        "kind": { "const": "snapshot_token" },
+        "producerRequirementId": { "$ref": "#/$defs/Id" },
+        "tokenSchema": { "$ref": "#/$defs/ArtifactIdentity" }
+      }
+    },
+    "InputBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["targetPointer", "source"],
+      "properties": {
+        "targetPointer": { "$ref": "#/$defs/JsonPointer" },
+        "source": {
+          "oneOf": [
+            { "$ref": "#/$defs/TrustedInputSource" },
+            { "$ref": "#/$defs/ReadOutputSource" },
+            { "$ref": "#/$defs/SnapshotTokenSource" }
+          ]
+        }
+      }
+    },
+    "ViewDataRequirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requirementId",
+        "effect",
+        "portContractRef",
+        "portContractPayloadDigest",
+        "dependsOn",
+        "importance",
+        "inputBindings",
+        "timeoutMs",
+        "maxAttempts",
+        "cachePolicy",
+        "resultSlot"
+      ],
+      "properties": {
+        "requirementId": { "$ref": "#/$defs/Id" },
+        "effect": { "const": "READ" },
+        "portContractRef": { "$ref": "#/$defs/ArtifactRef" },
+        "portContractPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "dependsOn": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/Id" }
+        },
+        "importance": { "enum": ["required", "optional"] },
+        "inputBindings": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": { "$ref": "#/$defs/InputBinding" }
+        },
+        "timeoutMs": { "type": "integer", "minimum": 1, "maximum": 30000 },
+        "maxAttempts": { "type": "integer", "minimum": 1, "maximum": 2 },
+        "cachePolicy": {
+          "oneOf": [
+            { "$ref": "#/$defs/NoStoreCache" },
+            { "$ref": "#/$defs/SubjectPrivateCache" }
+          ]
+        },
+        "consistencyGroup": { "$ref": "#/$defs/Id" },
+        "resultSlot": { "$ref": "#/$defs/Id" }
+      }
+    },
+    "SnapshotConsistencyGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["groupId", "mode", "tokenProducerRequirementId", "memberRequirementIds"],
+      "properties": {
+        "groupId": { "$ref": "#/$defs/Id" },
+        "mode": { "const": "same_snapshot_token" },
+        "tokenProducerRequirementId": { "$ref": "#/$defs/Id" },
+        "memberRequirementIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/Id" }
+        }
+      }
+    },
+    "GatewayReadAssembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assemblyVersion",
+        "assemblyId",
+        "assemblyOwner",
+        "scenarioRelease",
+        "allowedOrchestrationStates",
+        "executionMode",
+        "requirements",
+        "consistencyGroups",
+        "totalDeadlineMs",
+        "maxConcurrency",
+        "outputViewDataSchema",
+        "outputProjectionManifest",
+        "requiredFailure",
+        "optionalFailure",
+        "provenanceRequired",
+        "commandsAllowed"
+      ],
+      "properties": {
+        "assemblyVersion": { "const": "1" },
+        "assemblyId": { "$ref": "#/$defs/Id" },
+        "assemblyOwner": { "const": "gateway_read_assembler" },
+        "scenarioRelease": { "$ref": "#/$defs/ArtifactIdentity" },
+        "allowedOrchestrationStates": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/Id" }
+        },
+        "executionMode": { "enum": ["parallel", "dag"] },
+        "requirements": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/ViewDataRequirement" }
+        },
+        "consistencyGroups": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/SnapshotConsistencyGroup" }
+        },
+        "totalDeadlineMs": { "type": "integer", "minimum": 1, "maximum": 30000 },
+        "maxConcurrency": { "type": "integer", "minimum": 1, "maximum": 16 },
+        "outputViewDataSchema": { "$ref": "#/$defs/ArtifactIdentity" },
+        "outputProjectionManifest": { "$ref": "#/$defs/ArtifactIdentity" },
+        "requiredFailure": { "enum": ["fixed_error", "host_fallback"] },
+        "optionalFailure": { "enum": ["explicit_unavailable_status", "omit_if_schema_optional"] },
+        "provenanceRequired": { "const": true },
+        "commandsAllowed": { "const": false }
+      }
+    },
+    "ProjectBffAssembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assemblyVersion",
+        "assemblyId",
+        "assemblyOwner",
+        "scenarioRelease",
+        "allowedOrchestrationStates",
+        "aggregateReadPortContractRef",
+        "aggregateReadPortContractPayloadDigest",
+        "aggregateRequirementId",
+        "resultSlot",
+        "internalFanoutOpaqueToGateway",
+        "totalDeadlineMs",
+        "outputViewDataSchema",
+        "outputProjectionManifest",
+        "requiredFailure",
+        "provenanceRequired",
+        "commandsAllowed"
+      ],
+      "properties": {
+        "assemblyVersion": { "const": "1" },
+        "assemblyId": { "$ref": "#/$defs/Id" },
+        "assemblyOwner": { "const": "project_bff" },
+        "scenarioRelease": { "$ref": "#/$defs/ArtifactIdentity" },
+        "allowedOrchestrationStates": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/Id" }
+        },
+        "aggregateReadPortContractRef": { "$ref": "#/$defs/ArtifactRef" },
+        "aggregateReadPortContractPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "aggregateRequirementId": { "$ref": "#/$defs/Id" },
+        "resultSlot": { "$ref": "#/$defs/Id" },
+        "internalFanoutOpaqueToGateway": { "const": true },
+        "totalDeadlineMs": { "type": "integer", "minimum": 1, "maximum": 30000 },
+        "outputViewDataSchema": { "$ref": "#/$defs/ArtifactIdentity" },
+        "outputProjectionManifest": { "$ref": "#/$defs/ArtifactIdentity" },
+        "requiredFailure": { "enum": ["fixed_error", "host_fallback"] },
+        "provenanceRequired": { "const": true },
+        "commandsAllowed": { "const": false }
+      }
+    },
+    "ViewDataAssemblyContract": {
+      "oneOf": [
+        { "$ref": "#/$defs/GatewayReadAssembly" },
+        { "$ref": "#/$defs/ProjectBffAssembly" }
+      ]
+    },
+    "ReadExecutionReceipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "receiptVersion",
+        "resolvedProjectIntegrationSet",
+        "assemblyContract",
+        "requirementId",
+        "businessPortContract",
+        "businessPortBinding",
+        "platformRunId",
+        "assemblyAttemptId",
+        "toolCallId",
+        "normalizedInputDigest",
+        "subjectAuthorizationScopePayloadDigest",
+        "inputSchemaPayloadDigest",
+        "outputSchemaPayloadDigest",
+        "requestProjectionPayloadDigest",
+        "responseProjectionPayloadDigest",
+        "startedAt",
+        "completedAt",
+        "status"
+      ],
+      "properties": {
+        "receiptVersion": { "const": "1" },
+        "resolvedProjectIntegrationSet": { "$ref": "#/$defs/ArtifactIdentity" },
+        "assemblyContract": { "$ref": "#/$defs/ArtifactIdentity" },
+        "requirementId": { "$ref": "#/$defs/Id" },
+        "businessPortContract": { "$ref": "#/$defs/ArtifactIdentity" },
+        "businessPortBinding": { "$ref": "#/$defs/ArtifactIdentity" },
+        "platformRunId": { "$ref": "#/$defs/Id" },
+        "assemblyAttemptId": { "$ref": "#/$defs/Id" },
+        "toolCallId": { "$ref": "#/$defs/Id" },
+        "normalizedInputDigest": { "$ref": "#/$defs/Digest" },
+        "subjectAuthorizationScopePayloadDigest": { "$ref": "#/$defs/Digest" },
+        "inputSchemaPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "outputSchemaPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "requestProjectionPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "responseProjectionPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "sourcePosition": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode", "sourceRevision"],
+              "properties": {
+                "mode": { "const": "revision" },
+                "sourceRevision": { "type": "string", "minLength": 1 }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode", "snapshotToken"],
+              "properties": {
+                "mode": { "const": "snapshot_token" },
+                "snapshotToken": { "$ref": "#/$defs/ArtifactIdentity" }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode", "observedAt"],
+              "properties": {
+                "mode": { "const": "observed_only" },
+                "observedAt": { "type": "string", "format": "date-time" }
+              }
+            }
+          ]
+        },
+        "consumedSnapshotToken": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["producerRequirementId", "token", "tokenSchemaPayloadDigest"],
+          "properties": {
+            "producerRequirementId": { "$ref": "#/$defs/Id" },
+            "token": { "$ref": "#/$defs/ArtifactIdentity" },
+            "tokenSchemaPayloadDigest": { "$ref": "#/$defs/Digest" }
+          }
+        },
+        "cacheEvidence": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode"],
+              "properties": { "mode": { "const": "not_used" } }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["mode", "cacheKeyDigest", "reauthorizedAt", "storedAt", "expiresAt"],
+              "properties": {
+                "mode": { "const": "subject_private_revalidated" },
+                "cacheKeyDigest": { "$ref": "#/$defs/Digest" },
+                "reauthorizedAt": { "type": "string", "format": "date-time" },
+                "storedAt": { "type": "string", "format": "date-time" },
+                "expiresAt": { "type": "string", "format": "date-time" }
+              }
+            }
+          ]
+        },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "status": { "enum": ["success", "denied", "business_error", "timeout", "cancelled"] },
+        "businessResult": { "$ref": "#/$defs/ArtifactIdentity" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "code": { "$ref": "#/$defs/Id" },
+        "retryable": { "type": "boolean" }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "status": { "const": "success" },
+            "code": false,
+            "retryable": false
+          },
+          "required": ["businessResult", "sourcePosition", "cacheEvidence", "expiresAt"]
+        },
+        {
+          "properties": {
+            "status": { "const": "denied" },
+            "businessResult": false,
+            "sourcePosition": false,
+            "cacheEvidence": false,
+            "expiresAt": false,
+            "retryable": false
+          },
+          "required": ["code"]
+        },
+        {
+          "properties": {
+            "status": { "const": "business_error" },
+            "businessResult": false,
+            "sourcePosition": false,
+            "cacheEvidence": false,
+            "expiresAt": false
+          },
+          "required": ["code", "retryable"]
+        },
+        {
+          "properties": {
+            "status": { "enum": ["timeout", "cancelled"] },
+            "businessResult": false,
+            "sourcePosition": false,
+            "cacheEvidence": false,
+            "expiresAt": false,
+            "code": false,
+            "retryable": false
+          }
+        }
+      ]
+    },
+    "SourceRevisionEntry": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["requirementId", "status", "readExecutionReceipt", "sourcePosition"],
+          "properties": {
+            "requirementId": { "$ref": "#/$defs/Id" },
+            "status": { "const": "success" },
+            "readExecutionReceipt": { "$ref": "#/$defs/ArtifactIdentity" },
+            "sourcePosition": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["mode", "sourceRevision"],
+                  "properties": {
+                    "mode": { "const": "revision" },
+                    "sourceRevision": { "type": "string", "minLength": 1 }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["mode", "snapshotToken"],
+                  "properties": {
+                    "mode": { "const": "snapshot_token" },
+                    "snapshotToken": { "$ref": "#/$defs/ArtifactIdentity" }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["mode", "observedAt"],
+                  "properties": {
+                    "mode": { "const": "observed_only" },
+                    "observedAt": { "type": "string", "format": "date-time" }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["requirementId", "status", "readExecutionReceipt", "typedAbsence"],
+          "properties": {
+            "requirementId": { "$ref": "#/$defs/Id" },
+            "status": { "const": "typed_absence" },
+            "readExecutionReceipt": { "$ref": "#/$defs/ArtifactIdentity" },
+            "typedAbsence": { "$ref": "#/$defs/ArtifactIdentity" }
+          }
+        }
+      ]
+    },
+    "SourceRevisionSetManifestPayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifestVersion", "resolvedProjectIntegrationSet", "assemblyContract", "platformRunId", "assemblyAttemptId", "entries"],
+      "properties": {
+        "manifestVersion": { "const": "1" },
+        "resolvedProjectIntegrationSet": { "$ref": "#/$defs/ArtifactIdentity" },
+        "assemblyContract": { "$ref": "#/$defs/ArtifactIdentity" },
+        "platformRunId": { "$ref": "#/$defs/Id" },
+        "assemblyAttemptId": { "$ref": "#/$defs/Id" },
+        "entries": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/SourceRevisionEntry" }
+        }
+      }
+    },
+    "ExpiryChainEvidenceFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assemblyEvidence", "evidenceEffectiveExpiresAt", "viewDataExpiresAt", "checkpointExpiresAt"],
+      "properties": {
+        "assemblyEvidence": { "$ref": "#/$defs/ArtifactIdentity" },
+        "evidenceEffectiveExpiresAt": { "type": "string", "format": "date-time" },
+        "viewDataExpiresAt": { "type": "string", "format": "date-time" },
+        "checkpointExpiresAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "GatewayNodeOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requirementId", "importance", "status", "readExecutionReceipt"],
+      "properties": {
+        "requirementId": { "$ref": "#/$defs/Id" },
+        "importance": { "enum": ["required", "optional"] },
+        "status": { "enum": ["success", "denied", "business_error", "timeout", "cancelled", "typed_absence"] },
+        "readExecutionReceipt": { "$ref": "#/$defs/ArtifactIdentity" },
+        "typedAbsenceRef": { "$ref": "#/$defs/ArtifactRef" },
+        "typedAbsencePayloadDigest": { "$ref": "#/$defs/Digest" }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "status": { "const": "typed_absence" },
+            "importance": { "const": "optional" }
+          },
+          "required": ["typedAbsenceRef", "typedAbsencePayloadDigest"]
+        },
+        {
+          "properties": {
+            "status": { "enum": ["success", "denied", "business_error", "timeout", "cancelled"] },
+            "typedAbsenceRef": false,
+            "typedAbsencePayloadDigest": false
+          }
+        }
+      ]
+    },
+    "ProjectBffOutcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aggregateRequirementId", "resultSlot", "status", "readExecutionReceipt"],
+      "properties": {
+        "aggregateRequirementId": { "$ref": "#/$defs/Id" },
+        "resultSlot": { "$ref": "#/$defs/Id" },
+        "status": { "enum": ["success", "denied", "business_error", "timeout", "cancelled"] },
+        "readExecutionReceipt": { "$ref": "#/$defs/ArtifactIdentity" }
+      }
+    },
+    "AssemblyResultDisposition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": { "mode": { "const": "normal_view_data" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "safeRecipe"],
+          "properties": {
+            "mode": { "const": "fixed_error" },
+            "safeRecipe": { "$ref": "#/$defs/ArtifactIdentity" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "fallbackRoute"],
+          "properties": {
+            "mode": { "const": "host_fallback" },
+            "fallbackRoute": { "$ref": "#/$defs/ArtifactIdentity" }
+          }
+        }
+      ]
+    },
+    "ViewDataAssemblyEvidencePayload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceVersion",
+        "assemblyContractRef",
+        "assemblyContractPayloadDigest",
+        "resolvedProjectIntegrationSet",
+        "registrationId",
+        "scenarioSessionId",
+        "orchestrationState",
+        "stateVersion",
+        "platformRunId",
+        "attemptId",
+        "subjectAuthorizationScopePayloadDigest",
+        "startedAt",
+        "deadlineAt",
+        "sealedAt",
+        "sourceRevisionSet",
+        "effectiveExpiresAt",
+        "projectionRef",
+        "projectionPayloadDigest",
+        "viewDataSchemaPayloadDigest",
+        "resultDisposition"
+      ],
+      "properties": {
+        "evidenceVersion": { "const": "1" },
+        "assemblyContractRef": { "$ref": "#/$defs/ArtifactRef" },
+        "assemblyContractPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "resolvedProjectIntegrationSet": { "$ref": "#/$defs/ArtifactIdentity" },
+        "registrationId": { "$ref": "#/$defs/Id" },
+        "scenarioSessionId": { "$ref": "#/$defs/Id" },
+        "orchestrationState": { "$ref": "#/$defs/Id" },
+        "stateVersion": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "platformRunId": { "$ref": "#/$defs/Id" },
+        "attemptId": { "$ref": "#/$defs/Id" },
+        "subjectAuthorizationScopePayloadDigest": { "$ref": "#/$defs/Digest" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "deadlineAt": { "type": "string", "format": "date-time" },
+        "sealedAt": { "type": "string", "format": "date-time" },
+        "nodeOutcomes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/GatewayNodeOutcome" }
+        },
+        "projectBffOutcome": { "$ref": "#/$defs/ProjectBffOutcome" },
+        "sourceRevisionSet": { "$ref": "#/$defs/ArtifactIdentity" },
+        "effectiveExpiresAt": { "type": "string", "format": "date-time" },
+        "projectionRef": { "$ref": "#/$defs/ArtifactRef" },
+        "projectionPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "viewDataSchemaPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "resultDisposition": { "$ref": "#/$defs/AssemblyResultDisposition" }
+      },
+      "oneOf": [
+        {
+          "required": ["nodeOutcomes"],
+          "properties": { "projectBffOutcome": false }
+        },
+        {
+          "required": ["projectBffOutcome"],
+          "properties": { "nodeOutcomes": false }
+        }
+      ]
+    },
+    "ViewDataAssemblyEvidenceArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "payloadDigest", "payload"],
+      "properties": {
+        "ref": { "$ref": "#/$defs/ArtifactRef" },
+        "payloadDigest": { "$ref": "#/$defs/Digest" },
+        "payload": { "$ref": "#/$defs/ViewDataAssemblyEvidencePayload" }
+      }
+    },
+    "BindingPartitionEvidenceFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bundlePartition", "registrationId", "binding"],
+      "properties": {
+        "bundlePartition": { "$ref": "#/$defs/TenantPartitionKey" },
+        "registrationId": { "$ref": "#/$defs/Id" },
+        "binding": { "$ref": "#/$defs/BusinessPortBinding" }
+      }
+    },
+    "AssemblyFailureEvidenceFixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence", "sourceRevisionSet"],
+      "properties": {
+        "evidence": { "$ref": "#/$defs/ViewDataAssemblyEvidencePayload" },
+        "sourceRevisionSet": { "$ref": "#/$defs/SourceRevisionSetManifestPayload" }
+      }
+    },
+    "BindingSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slotId", "semanticPath", "valueSchema", "direction", "allowedScopes", "required"],
+      "properties": {
+        "slotId": { "$ref": "#/$defs/Id" },
+        "semanticPath": { "$ref": "#/$defs/NonRootJsonPointer" },
+        "valueSchema": { "$ref": "#/$defs/ArtifactIdentity" },
+        "direction": { "enum": ["read", "draft_two_way"] },
+        "allowedScopes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["root", "collection_item"] }
+        },
+        "required": { "type": "boolean" }
+      }
+    },
+    "StandardActionProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["effect", "executionBoundary"],
+      "properties": {
+        "effect": { "enum": ["TRANSITION", "READ", "COMMAND", "CONVERSATIONAL"] },
+        "executionBoundary": { "const": "STANDARD" }
+      }
+    },
+    "ActionSlot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slotId", "contextSchema", "allowedProfiles", "dispatch"],
+      "properties": {
+        "slotId": { "$ref": "#/$defs/Id" },
+        "contextSchema": { "$ref": "#/$defs/ArtifactIdentity" },
+        "allowedProfiles": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/StandardActionProfile" }
+        },
+        "dispatch": { "const": "client_action_bridge_only" }
+      }
+    },
+    "RendererAdapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifestVersion",
+        "adapterId",
+        "adapterVersion",
+        "rendererTarget",
+        "adapterArtifact",
+        "runtimePluginManifest",
+        "frameworkPeerProfilePayloadDigest",
+        "themeAdapterPayloadDigest",
+        "localizationAdapterPayloadDigest",
+        "stagingSafetyEvidencePayloadDigest",
+        "accessibilityEvidencePayloadDigest",
+        "dependencyLock",
+        "sbom",
+        "loading",
+        "networkAccess",
+        "storageAccess",
+        "globalEffects",
+        "dynamicCode"
+      ],
+      "properties": {
+        "manifestVersion": { "const": "1" },
+        "adapterId": { "$ref": "#/$defs/Id" },
+        "adapterVersion": { "$ref": "#/$defs/Version" },
+        "rendererTarget": { "enum": ["react_antd", "vue_element"] },
+        "adapterArtifact": { "$ref": "#/$defs/ArtifactIdentity" },
+        "runtimePluginManifest": { "$ref": "#/$defs/ArtifactIdentity" },
+        "frameworkPeerProfilePayloadDigest": { "$ref": "#/$defs/Digest" },
+        "themeAdapterPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "localizationAdapterPayloadDigest": { "$ref": "#/$defs/Digest" },
+        "stagingSafetyEvidencePayloadDigest": { "$ref": "#/$defs/Digest" },
+        "accessibilityEvidencePayloadDigest": { "$ref": "#/$defs/Digest" },
+        "dependencyLock": { "$ref": "#/$defs/ArtifactIdentity" },
+        "sbom": { "$ref": "#/$defs/ArtifactIdentity" },
+        "loading": { "const": "build_time_static" },
+        "networkAccess": { "const": "forbidden" },
+        "storageAccess": { "const": "forbidden" },
+        "globalEffects": { "const": "forbidden" },
+        "dynamicCode": { "const": "forbidden" }
+      }
+    },
+    "RuntimePluginFileEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "mediaType", "byteLength", "sha256"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$" },
+        "mediaType": { "type": "string", "minLength": 1, "maxLength": 127 },
+        "byteLength": { "type": "integer", "minimum": 1, "maximum": 1073741824 },
+        "sha256": { "$ref": "#/$defs/Digest" }
+      }
+    },
+    "RuntimePluginArtifactManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifestVersion",
+        "pluginId",
+        "pluginVersion",
+        "rendererTarget",
+        "packageArtifact",
+        "entrypointPath",
+        "files",
+        "dependencyLock",
+        "sbom",
+        "remoteEntrypoints",
+        "symbolicLinks",
+        "dynamicImport"
+      ],
+      "properties": {
+        "manifestVersion": { "const": "1" },
+        "pluginId": { "$ref": "#/$defs/Id" },
+        "pluginVersion": { "$ref": "#/$defs/Version" },
+        "rendererTarget": { "enum": ["react_antd", "vue_element"] },
+        "packageArtifact": { "$ref": "#/$defs/ArtifactIdentity" },
+        "entrypointPath": { "type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[A-Za-z0-9._/-]+$" },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "items": { "$ref": "#/$defs/RuntimePluginFileEntry" }
+        },
+        "dependencyLock": { "$ref": "#/$defs/ArtifactIdentity" },
+        "sbom": { "$ref": "#/$defs/ArtifactIdentity" },
+        "remoteEntrypoints": { "const": "forbidden" },
+        "symbolicLinks": { "const": "forbidden" },
+        "dynamicImport": { "const": "forbidden" }
+      }
+    },
+    "HostComponentConformanceEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceVersion",
+        "extensionContract",
+        "rendererAdapterArtifact",
+        "runtimePluginManifest",
+        "catalogRuntimeIdentity",
+        "compilerTarget",
+        "fixtureSet",
+        "rendererProfileDigest",
+        "observations"
+      ],
+      "properties": {
+        "evidenceVersion": { "const": "1" },
+        "extensionContract": { "$ref": "#/$defs/ArtifactIdentity" },
+        "rendererAdapterArtifact": { "$ref": "#/$defs/ArtifactIdentity" },
+        "runtimePluginManifest": { "$ref": "#/$defs/ArtifactIdentity" },
+        "catalogRuntimeIdentity": { "$ref": "#/$defs/ArtifactIdentity" },
+        "compilerTarget": { "$ref": "#/$defs/ArtifactIdentity" },
+        "fixtureSet": { "$ref": "#/$defs/ArtifactIdentity" },
+        "rendererProfileDigest": { "$ref": "#/$defs/Digest" },
+        "observations": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["network", "storage", "globalEffects", "dynamicCode", "staging", "accessibility"],
+          "properties": {
+            "network": { "const": "no_access_observed" },
+            "storage": { "const": "no_access_observed" },
+            "globalEffects": { "const": "none_observed" },
+            "dynamicCode": { "const": "none_observed" },
+            "staging": { "const": "pass" },
+            "accessibility": { "const": "pass" }
+          }
+        }
+      }
+    },
+    "HostComponentExtension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "extensionVersion",
+        "extensionId",
+        "ownerNamespace",
+        "capabilityId",
+        "capabilityVersion",
+        "portability",
+        "semanticPropsSchema",
+        "semanticSchemaPolicy",
+        "bindingSlots",
+        "actionSlots",
+        "rendererAdapters",
+        "installMode",
+        "networkAccess",
+        "browserStorageAccess",
+        "businessStateMutation",
+        "stagingSafe",
+        "trustedCodeOnly",
+        "conformanceFixtureSet",
+        "accessibilityContract",
+        "runtimeEffectContract",
+        "maxRenderedInstances"
+      ],
+      "properties": {
+        "extensionVersion": { "const": "1" },
+        "extensionId": { "$ref": "#/$defs/Id" },
+        "ownerNamespace": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$"
+        },
+        "capabilityId": { "$ref": "#/$defs/Id" },
+        "capabilityVersion": { "$ref": "#/$defs/Version" },
+        "portability": { "const": "host_only" },
+        "semanticPropsSchema": { "$ref": "#/$defs/ArtifactIdentity" },
+        "semanticSchemaPolicy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rootType", "additionalProperties", "remoteRefs", "externalChildren", "escapeFields"],
+          "properties": {
+            "rootType": { "const": "object" },
+            "additionalProperties": { "const": false },
+            "remoteRefs": { "const": "forbidden" },
+            "externalChildren": { "const": "forbidden" },
+            "escapeFields": {
+              "const": ["callback", "className", "componentType", "html", "moduleUrl", "script", "style"]
+            }
+          }
+        },
+        "bindingSlots": {
+          "type": "array",
+          "maxItems": 32,
+          "items": { "$ref": "#/$defs/BindingSlot" }
+        },
+        "actionSlots": {
+          "type": "array",
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/ActionSlot" }
+        },
+        "rendererAdapters": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": { "$ref": "#/$defs/RendererAdapter" }
+        },
+        "installMode": { "const": "build_time_effective_catalog" },
+        "networkAccess": { "const": "forbidden" },
+        "browserStorageAccess": { "const": "forbidden" },
+        "businessStateMutation": { "const": "forbidden" },
+        "stagingSafe": { "const": true },
+        "trustedCodeOnly": { "const": true },
+        "conformanceFixtureSet": { "$ref": "#/$defs/ArtifactIdentity" },
+        "accessibilityContract": { "$ref": "#/$defs/ArtifactIdentity" },
+        "runtimeEffectContract": { "$ref": "#/$defs/ArtifactIdentity" },
+        "maxRenderedInstances": { "type": "integer", "minimum": 1, "maximum": 1000 }
+      }
+    },
+    "RootBindingMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slotId", "recipeBindingId", "scope"],
+      "properties": {
+        "slotId": { "$ref": "#/$defs/Id" },
+        "recipeBindingId": { "$ref": "#/$defs/Id" },
+        "scope": { "const": "root" }
+      }
+    },
+    "CollectionBindingMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slotId", "recipeBindingId", "scope", "collectionBindingId"],
+      "properties": {
+        "slotId": { "$ref": "#/$defs/Id" },
+        "recipeBindingId": { "$ref": "#/$defs/Id" },
+        "scope": { "const": "collection_item" },
+        "collectionBindingId": { "$ref": "#/$defs/Id" }
+      }
+    },
+    "ActionMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slotId", "actionId", "actionDefinition"],
+      "properties": {
+        "slotId": { "$ref": "#/$defs/Id" },
+        "actionId": { "$ref": "#/$defs/Id" },
+        "actionDefinition": { "$ref": "#/$defs/ArtifactIdentity" }
+      }
+    },
+    "ComponentScenarioBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindingVersion",
+        "bindingId",
+        "partition",
+        "registrationId",
+        "scenarioRelease",
+        "recipe",
+        "expansionTemplate",
+        "componentExtension",
+        "bindingMappings",
+        "actionMappings"
+      ],
+      "properties": {
+        "bindingVersion": { "const": "1" },
+        "bindingId": { "$ref": "#/$defs/Id" },
+        "partition": { "$ref": "#/$defs/TenantPartitionKey" },
+        "registrationId": { "$ref": "#/$defs/Id" },
+        "scenarioRelease": { "$ref": "#/$defs/ArtifactIdentity" },
+        "recipe": { "$ref": "#/$defs/ArtifactIdentity" },
+        "expansionTemplate": { "$ref": "#/$defs/ArtifactIdentity" },
+        "componentExtension": { "$ref": "#/$defs/ArtifactIdentity" },
+        "bindingMappings": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/RootBindingMapping" },
+              { "$ref": "#/$defs/CollectionBindingMapping" }
+            ]
+          }
+        },
+        "actionMappings": {
+          "type": "array",
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/ActionMapping" }
+        }
+      }
+    }
+  }
+}

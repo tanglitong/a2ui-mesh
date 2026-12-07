@@ -1,0 +1,108 @@
+{
+  "resolvedSet": {
+    "ref": "urn:a2ui:resolved-component-binding-set:project-a.customer-detail:1",
+    "payloadDigest": "a4c4f9cfa731a377036eb911f7412fdc19b8e10987797cb572f1491a7b83f643",
+    "payload": {
+      "setVersion": "1",
+      "partition": {
+        "organizationId": "org-a",
+        "projectId": "project-a",
+        "environment": "test",
+        "tenantId": "tenant-a"
+      },
+      "registrationId": "project-a.customer-detail",
+      "scenarioRelease": {
+        "ref": "urn:a2ui:scenario-release:customer-detail:1",
+        "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+      },
+      "bindings": [
+        {
+          "componentScenarioBinding": {
+            "ref": "urn:a2ui:component-scenario-binding:customer-overview:project-a:1",
+            "payloadDigest": "73454e41b05ef18d95e93bb61d23345aa694d96e99dedfd5b5280385e399c61f"
+          },
+          "extensionContract": {
+            "ref": "urn:a2ui:component-extension:project-a.customer-overview:1",
+            "payloadDigest": "c1aea7510a1595a4dd6daafb8328741fae0554eef8b6809c37d88e5ae11370f5"
+          },
+          "runtimePluginManifest": {
+            "ref": "urn:a2ui:runtime-plugin-manifest:project-a.customer-overview.react-antd:1",
+            "payloadDigest": "af274b785626e37453343395ff35a53f78948c0fe6afe26679c9e09547f98036"
+          },
+          "conformanceEvidence": {
+            "ref": "urn:a2ui:host-component-evidence:project-a.customer-overview.react-antd:1",
+            "payloadDigest": "89884d7cf5a1a88c8f2a4d76c5c62356de6a8cadeeef77c52ac0aaf81275248f"
+          }
+        }
+      ]
+    }
+  },
+  "validatedCompileInput": {
+    "partition": {
+      "organizationId": "org-a",
+      "projectId": "project-a",
+      "environment": "test",
+      "tenantId": "tenant-a"
+    },
+    "registrationId": "project-a.customer-detail",
+    "scenarioRelease": {
+      "ref": "urn:a2ui:scenario-release:customer-detail:1",
+      "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+    },
+    "resolvedComponentScenarioBindingSet": {
+      "ref": "urn:a2ui:resolved-component-binding-set:project-a.customer-detail:1",
+      "payloadDigest": "a4c4f9cfa731a377036eb911f7412fdc19b8e10987797cb572f1491a7b83f643"
+    }
+  },
+  "checkpoint": {
+    "partition": {
+      "organizationId": "org-a",
+      "projectId": "project-a",
+      "environment": "test",
+      "tenantId": "tenant-a"
+    },
+    "registrationId": "project-a.customer-detail",
+    "scenarioRelease": {
+      "ref": "urn:a2ui:scenario-release:customer-detail:1",
+      "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+    },
+    "resolvedComponentScenarioBindingSet": {
+      "ref": "urn:a2ui:resolved-component-binding-set:project-a.customer-detail:1",
+      "payloadDigest": "a4c4f9cfa731a377036eb911f7412fdc19b8e10987797cb572f1491a7b83f643"
+    }
+  },
+  "validatedUiPlan": {
+    "partition": {
+      "organizationId": "org-a",
+      "projectId": "project-a",
+      "environment": "test",
+      "tenantId": "tenant-a"
+    },
+    "registrationId": "project-a.customer-detail",
+    "scenarioRelease": {
+      "ref": "urn:a2ui:scenario-release:customer-detail:1",
+      "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+    },
+    "resolvedComponentScenarioBindingSet": {
+      "ref": "urn:a2ui:resolved-component-binding-set:project-a.customer-detail:1",
+      "payloadDigest": "a4c4f9cfa731a377036eb911f7412fdc19b8e10987797cb572f1491a7b83f643"
+    }
+  },
+  "resolvedScenarioRelease": {
+    "partition": {
+      "organizationId": "org-a",
+      "projectId": "project-a",
+      "environment": "test",
+      "tenantId": "tenant-a"
+    },
+    "registrationId": "project-a.customer-detail",
+    "scenarioRelease": {
+      "ref": "urn:a2ui:scenario-release:customer-detail:1",
+      "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+    },
+    "resolvedComponentScenarioBindingSet": {
+      "ref": "urn:a2ui:resolved-component-binding-set:project-a.customer-detail:1",
+      "payloadDigest": "a4c4f9cfa731a377036eb911f7412fdc19b8e10987797cb572f1491a7b83f643"
+    }
+  }
+}

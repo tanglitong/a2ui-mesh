@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+  - packages/*
+  - tooling/*
+
+# The frozen UX prototype is deliberately outside the production workspace.
+# It keeps its own npm lockfile and is not a Runtime implementation.
+minimumReleaseAge: 1440
+overrides:
+  '@a2ui/markdown-it>dompurify': 3.4.13

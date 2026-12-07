@@ -1,0 +1,210 @@
+{
+  "ref": "urn:a2ui:validation-suite:project-integration:1",
+  "payloadDigest": "ed31551904e66889b44c605dae90779e6677e2ef1fdc3ed0143fa1d0024002f5",
+  "payload": {
+    "suiteVersion": "1",
+    "suiteId": "a2ui.project-integration.v1",
+    "contractSchema": {
+      "ref": "urn:a2ui:project-integration:v1",
+      "payloadDigest": "9fec7bd08a3ae04568ed6ac692912ace11fcdfdb68e432340c3b2bbe5ca5af7c"
+    },
+    "semanticValidatorProfile": {
+      "ref": "urn:a2ui:validator-profile:project-integration:1",
+      "payloadDigest": "68acacd2c023739c5ac1a0d5f06667805e69a5ebe190641e663676ab5d96bafb"
+    },
+    "ordering": "case_id_ascending",
+    "cases": [
+      {
+        "caseId": "binding-partition-mismatch.invalid",
+        "fixturePath": "fixtures/binding-partition-mismatch.invalid.json",
+        "fixtureFileSha256": "a629bd7053c33a6e53dda32d299dfe44ee9fcc8e4fe66b94d704cf9fb83c84c6",
+        "schemaTarget": "binding_partition",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "business-binding-partition-mismatch"
+      },
+      {
+        "caseId": "cache-escalation.invalid",
+        "fixturePath": "fixtures/cache-escalation.invalid.json",
+        "fixtureFileSha256": "b737da388a10778749c92bfd3a9b06c273197172d44294aad75dc77716b67b60",
+        "schemaTarget": "project_bundle",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "cache-capability-escalation"
+      },
+      {
+        "caseId": "component-binding-plan-partition.invalid",
+        "fixturePath": "fixtures/component-binding-plan-partition.invalid.json",
+        "schemaTarget": "component_binding_propagation",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "component-binding-plan-partition-mismatch",
+        "fixtureFileSha256": "842d195c180358842ae6fa5efb4190ed01025ed0b19826627496ad9d335c3003"
+      },
+      {
+        "caseId": "component-binding-propagation.invalid",
+        "fixturePath": "fixtures/component-binding-propagation.invalid.json",
+        "fixtureFileSha256": "0f96be15d6e72484994e5fe36a99915d6a963b1257c94b3d192b85fdc8df81c0",
+        "schemaTarget": "component_binding_propagation",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "component-binding-set-mismatch"
+      },
+      {
+        "caseId": "component-binding-propagation.valid",
+        "fixturePath": "fixtures/component-binding-propagation.valid.json",
+        "fixtureFileSha256": "561da27f8db4a2694f3afc4da3b56bf408e56f21b306e0b1e7161d032e07d984",
+        "schemaTarget": "component_binding_propagation",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "pass",
+        "reasonCode": "valid-component-binding-propagation"
+      },
+      {
+        "caseId": "component-binding-release-registration.invalid",
+        "fixturePath": "fixtures/component-binding-release-registration.invalid.json",
+        "schemaTarget": "component_binding_propagation",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "component-binding-release-registration-mismatch",
+        "fixtureFileSha256": "314b009bc2410c69598ee90e7c8be9d8d213b8a94466dd81274a227db0d9c88f"
+      },
+      {
+        "caseId": "component-network.invalid",
+        "fixturePath": "fixtures/component-network.invalid.json",
+        "fixtureFileSha256": "6554af19045ae15ff3a1fffba5825df426f7d2a0716ef38884dc7af818ceee31",
+        "schemaTarget": "project_bundle",
+        "schemaExpectation": "fail",
+        "semanticExpectation": "not_run",
+        "reasonCode": "component-network-forbidden"
+      },
+      {
+        "caseId": "customer-detail.registry-snapshot",
+        "fixturePath": "fixtures/customer-detail.registry-snapshot.json",
+        "fixtureFileSha256": "132f3e6b2a0f681ac261c477640058b7bc9dd4301de2e91e5e9229c91cb8efdb",
+        "schemaTarget": "host_component_registry_snapshot",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "pass",
+        "reasonCode": "valid-host-component-registry-closure"
+      },
+      {
+        "caseId": "customer-detail.valid",
+        "fixturePath": "fixtures/customer-detail.valid.json",
+        "fixtureFileSha256": "11e7d0676ca360d0d875dc7fd2e07b7d1f5bcf3076ddc41ab55e885d7e35ca9b",
+        "schemaTarget": "project_bundle",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "pass",
+        "reasonCode": "valid-multi-read-host-component",
+        "registrySnapshotPath": "fixtures/customer-detail.registry-snapshot.json",
+        "registrySnapshotFileSha256": "132f3e6b2a0f681ac261c477640058b7bc9dd4301de2e91e5e9229c91cb8efdb"
+      },
+      {
+        "caseId": "expiry-chain.invalid",
+        "fixturePath": "fixtures/expiry-chain.invalid.json",
+        "fixtureFileSha256": "0a8e4e4f5c14881fff51afa1458d3458686e824ccde70838fd512a186552d1da",
+        "schemaTarget": "expiry_chain",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "expiry-chain-exceeds-source"
+      },
+      {
+        "caseId": "host-action-injection.invalid",
+        "fixturePath": "fixtures/host-action-injection.invalid.json",
+        "fixtureFileSha256": "91dfaafb9a8df640cc0c74d995c0d78f151e49e5a202809513723cd4c38113b5",
+        "schemaTarget": "host_action_injection",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "host-action-injection-mismatch"
+      },
+      {
+        "caseId": "host-evidence-membership.invalid",
+        "fixturePath": "fixtures/host-evidence-membership.invalid.json",
+        "schemaTarget": "host_evidence_membership",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "host-evidence-profile-membership-mismatch",
+        "fixtureFileSha256": "2525439cde0e97580a585f4863dad15589c145671ae2340c8e4c282f6069c076"
+      },
+      {
+        "caseId": "multi-command-assembly.invalid",
+        "fixturePath": "fixtures/multi-command-assembly.invalid.json",
+        "fixtureFileSha256": "6a0857607d77524d822c7be8642edd0e4464f5885413cbf93ff24cca76dc2553",
+        "schemaTarget": "project_bundle",
+        "schemaExpectation": "fail",
+        "semanticExpectation": "not_run",
+        "reasonCode": "assembly-command-forbidden"
+      },
+      {
+        "caseId": "outcome-coverage.invalid",
+        "fixturePath": "fixtures/outcome-coverage.invalid.json",
+        "fixtureFileSha256": "53273d7c9f0b09f49a8ee75c1546780b1f71d0f53c1f395ddc0f5c9413c7ffed",
+        "schemaTarget": "assembly_evidence",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "outcome-requirement-set-mismatch"
+      },
+      {
+        "caseId": "partition-mismatch.invalid",
+        "fixturePath": "fixtures/partition-mismatch.invalid.json",
+        "fixtureFileSha256": "fdc014fdeed47856eb131896baccc82e2b3775fa07b5e33d293503585bcf933d",
+        "schemaTarget": "project_bundle",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "component-partition-registration-mismatch"
+      },
+      {
+        "caseId": "read-receipt-origin.invalid",
+        "fixturePath": "fixtures/read-receipt-origin.invalid.json",
+        "fixtureFileSha256": "6a4c9748fb601976f4064e477e8ccc11768ff1256a671b58e44a34902374c431",
+        "schemaTarget": "read_execution_receipt",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "read-receipt-binding-origin-mismatch"
+      },
+      {
+        "caseId": "required-read-failure.valid",
+        "fixturePath": "fixtures/required-read-failure.valid.json",
+        "fixtureFileSha256": "8349a1b629c839cf218010ff9aaf88fc2e6ec726f06ff1939f19f2b50f2b5a9a",
+        "schemaTarget": "assembly_failure",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "pass",
+        "reasonCode": "valid-required-read-safe-failure"
+      },
+      {
+        "caseId": "runtime-package-file-integrity.invalid",
+        "fixturePath": "fixtures/runtime-package-file-integrity.invalid.json",
+        "schemaTarget": "runtime_plugin_package_closure",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "runtime-package-file-digest-mismatch",
+        "fixtureFileSha256": "872760bd9bb9f31525577466719e2f41fddbcff58e0e6103133fda8d359d88aa"
+      },
+      {
+        "caseId": "runtime-plugin-entrypoint.invalid",
+        "fixturePath": "fixtures/runtime-plugin-entrypoint.invalid.json",
+        "fixtureFileSha256": "4ddbdd4abf3290676cd0bc0eed50980bc3a3389de78fa79508f9f77de548d66b",
+        "schemaTarget": "runtime_plugin_manifest",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "runtime-plugin-entrypoint-missing"
+      },
+      {
+        "caseId": "single-read-no-extension.valid",
+        "fixturePath": "fixtures/single-read-no-extension.valid.json",
+        "fixtureFileSha256": "a08c325f4b84eff0d66cc744f291392b23e2bee1153bb2b666521cca5f0e54e6",
+        "schemaTarget": "project_bundle",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "pass",
+        "reasonCode": "valid-single-read-no-extension"
+      },
+      {
+        "caseId": "snapshot-token-mismatch.invalid",
+        "fixturePath": "fixtures/snapshot-token-mismatch.invalid.json",
+        "fixtureFileSha256": "e8433f8c82af2fe0e75a7c1502c7b5f127513aaad63ca661ad405ccd8e0e5aa0",
+        "schemaTarget": "project_bundle",
+        "schemaExpectation": "pass",
+        "semanticExpectation": "fail",
+        "reasonCode": "snapshot-token-schema-mismatch"
+      }
+    ]
+  }
+}

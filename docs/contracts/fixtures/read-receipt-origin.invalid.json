@@ -1,0 +1,51 @@
+{
+  "receiptVersion": "1",
+  "resolvedProjectIntegrationSet": {
+    "ref": "urn:a2ui:resolved-integration:project-a:1",
+    "payloadDigest": "baf3a16005a7db07bd90c6d16aea68403ec56808f4cf70f4335c2254a46388c4"
+  },
+  "assemblyContract": {
+    "ref": "urn:a2ui:view-data-assembly:customer-detail:1",
+    "payloadDigest": "b55a37d387dc3f234bdc74a9c8e4578cbbd46bd6d9038ac472ca72affb2f9f6f"
+  },
+  "requirementId": "customer",
+  "businessPortContract": {
+    "ref": "urn:a2ui:business-port:customer.get:1",
+    "payloadDigest": "1625dadded489a64e8b0c7acd8606a24caf656337b6cf3cb72bd183f0697930e"
+  },
+  "businessPortBinding": {
+    "ref": "urn:a2ui:business-binding:department.get:project-a:test:1",
+    "payloadDigest": "2c23c08ba59374c4668ae63165a143c34ca7e7ebaf35f3f604ffccbe4a3ed120"
+  },
+  "platformRunId": "run-1",
+  "assemblyAttemptId": "assembly-attempt-1",
+  "toolCallId": "tool-call-customer-1",
+  "normalizedInputDigest": "7809d9b3e80f8a463a2cbc7de0fb541d98f6ec35bcf42005037813233a74716b",
+  "subjectAuthorizationScopePayloadDigest": "12d505510ef4cc30f1410220850072151fc89cfb4e946d0ec286ff9c1db762b9",
+  "inputSchemaPayloadDigest": "0425f9d398fb4992ebad14eeddeffe91e4ccf684b2e1184cdc34c3ac4d3e4a44",
+  "outputSchemaPayloadDigest": "c2b5745df0b76d5f00ec7ea8a138e25754c832582b7f593369d829d703278675",
+  "requestProjectionPayloadDigest": "1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047",
+  "responseProjectionPayloadDigest": "a9f4b3d22a523fdada41c85c175425bcd15b32b4cd0f54d9433accd52d7195a1",
+  "sourcePosition": {
+    "mode": "snapshot_token",
+    "snapshotToken": {
+      "ref": "urn:a2ui:snapshot-token:directory:1",
+      "payloadDigest": "980481500c321e18db27f429ea8cfc7417e77c07d6e43ff7bacb3efdb5bee8d8"
+    }
+  },
+  "cacheEvidence": {
+    "mode": "subject_private_revalidated",
+    "cacheKeyDigest": "ff1f3672e128a8aa13a3f1171be41108cf9ea8cea59008f96d99b4f2bc7af58d",
+    "reauthorizedAt": "2026-08-13T08:00:00Z",
+    "storedAt": "2026-08-13T08:00:00Z",
+    "expiresAt": "2026-08-13T08:00:30Z"
+  },
+  "startedAt": "2026-08-13T08:00:00Z",
+  "completedAt": "2026-08-13T08:00:01Z",
+  "status": "success",
+  "businessResult": {
+    "ref": "urn:a2ui:business-result:customer:1",
+    "payloadDigest": "60b725f10c9c85c70d97880d5fe8191cd0795676ae2c0110f848871ea964b78f"
+  },
+  "expiresAt": "2026-08-13T08:00:30Z"
+}

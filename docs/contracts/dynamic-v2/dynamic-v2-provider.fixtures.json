@@ -1,0 +1,136 @@
+{
+  "fixtureVersion": "1",
+  "cases": [
+    {
+      "caseId": "decision-clarification-valid",
+      "definition": "AgentTurnDecisionCandidate",
+      "expectedValid": true,
+      "value": {
+        "decisionVersion": "1",
+        "kind": "clarification",
+        "publicQuestion": "你想查询客户还是用户？",
+        "missingSlots": ["entity"],
+        "options": [
+          { "optionId": "customer", "label": "客户", "value": "customer" },
+          { "optionId": "user", "label": "用户", "value": "user" }
+        ],
+        "suggestedPresentation": "chips"
+      }
+    },
+    {
+      "caseId": "decision-respond-valid",
+      "definition": "AgentTurnDecisionCandidate",
+      "expectedValid": true,
+      "value": {
+        "decisionVersion": "1",
+        "kind": "respond",
+        "presentationMode": "table",
+        "publicText": "已按创建日期查询用户。",
+        "resultSource": "tool_result",
+        "requiresUiPlanning": true
+      }
+    },
+    {
+      "caseId": "decision-tool-smuggling-invalid",
+      "definition": "AgentTurnDecisionCandidate",
+      "expectedValid": false,
+      "value": {
+        "decisionVersion": "1",
+        "kind": "tool_call",
+        "toolName": "business.search",
+        "arguments": {}
+      }
+    },
+    {
+      "caseId": "task-active-valid",
+      "definition": "ActiveConversationTaskContext",
+      "expectedValid": true,
+      "value": {
+        "taskContextVersion": "1",
+        "taskId": "task-search-1",
+        "capabilityId": "business.search",
+        "stateVersion": 1,
+        "status": "active",
+        "allowedReadToolIds": ["business.search"],
+        "actionDefinitionIds": [],
+        "currentSurface": {
+          "surfaceId": "surface-search-1",
+          "surfaceEpoch": 1,
+          "surfaceRevision": 0,
+          "interactive": true
+        }
+      }
+    },
+    {
+      "caseId": "task-history-with-writer-invalid",
+      "definition": "ActiveConversationTaskContext",
+      "expectedValid": false,
+      "value": {
+        "taskContextVersion": "1",
+        "taskId": "task-search-old",
+        "capabilityId": "business.search",
+        "stateVersion": 3,
+        "status": "read_only",
+        "allowedReadToolIds": ["business.search"],
+        "actionDefinitionIds": [],
+        "currentSurface": {
+          "surfaceId": "surface-search-old",
+          "surfaceEpoch": 1,
+          "surfaceRevision": 2,
+          "interactive": true
+        },
+        "restoration": {
+          "ref": "urn:a2ui-mesh:task-restoration:search-old",
+          "payloadDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      }
+    },
+    {
+      "caseId": "ui-plan-valid",
+      "definition": "GenerativeUiPlanCandidate",
+      "expectedValid": true,
+      "value": {
+        "planVersion": "1",
+        "intent": "render user results as a table",
+        "rootLocalKey": "root",
+        "nodes": [
+          {
+            "localKey": "root",
+            "capabilityId": "Column",
+            "slotId": "content",
+            "semanticKey": "query-results",
+            "props": { "gap": "medium" },
+            "children": ["table"]
+          },
+          {
+            "localKey": "table",
+            "capabilityId": "DataTable",
+            "slotId": "content",
+            "semanticKey": "user-table",
+            "props": { "rowsBindingId": "users.rows" }
+          }
+        ]
+      }
+    },
+    {
+      "caseId": "ui-plan-native-props-invalid",
+      "definition": "GenerativeUiPlanCandidate",
+      "expectedValid": false,
+      "value": {
+        "planVersion": "1",
+        "intent": "inject native props",
+        "rootLocalKey": "root",
+        "nodes": [
+          {
+            "localKey": "root",
+            "capabilityId": "Column",
+            "slotId": "content",
+            "semanticKey": "unsafe",
+            "props": {},
+            "antdProps": { "dangerouslySetInnerHTML": "bad" }
+          }
+        ]
+      }
+    }
+  ]
+}

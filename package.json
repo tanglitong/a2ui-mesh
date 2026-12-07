@@ -1,0 +1,53 @@
+{
+  "name": "a2ui-mesh",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": "24.18.x",
+    "pnpm": "11.21.x"
+  },
+  "scripts": {
+    "preinstall": "node scripts/check-toolchain.mjs --package-manager",
+    "build": "tsc -b",
+    "deps:check": "depcruise --config .dependency-cruiser.cjs apps packages scripts tests vitest.config.ts",
+    "demo:check": "node scripts/demo-topology.mjs --check",
+    "demo:configure": "node scripts/configure-demo-provider.mjs",
+    "demo:dev": "node scripts/demo-topology.mjs",
+    "demo:test:e2e": "pnpm --filter @a2ui-mesh/demo-business-api test && pnpm --filter @a2ui-mesh/demo-gateway test && pnpm --filter @a2ui-mesh/react-demo test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "vitest run --coverage",
+    "typecheck": "tsc -b",
+    "verify": "pnpm build && pnpm format:check && pnpm lint && pnpm typecheck && pnpm verify:conformance && pnpm verify:distribution && pnpm test && pnpm deps:check",
+    "verify:conformance": "node scripts/verify-conformance-fixtures.mjs",
+    "verify:distribution": "node scripts/verify-distribution-boundaries.mjs",
+    "verify:toolchain": "node scripts/check-toolchain.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "@types/node": "24.10.13",
+    "@vitest/coverage-v8": "4.1.10",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "axe-core": "4.11.0",
+    "dependency-cruiser": "18.2.0",
+    "eslint": "10.8.1",
+    "eslint-config-prettier": "10.1.8",
+    "globals": "17.4.0",
+    "json-canonicalize": "2.0.0",
+    "prettier": "3.9.6",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.67.0",
+    "vue": "3.5.41",
+    "vitest": "4.1.10"
+  }
+}

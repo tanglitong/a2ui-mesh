@@ -1,0 +1,27 @@
+{
+  "name": "@a2ui-mesh/project-integration",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --root ../.. --config vitest.config.ts packages/project-integration/src --coverage.include='packages/project-integration/src/**/*.ts' --coverage.reportsDirectory=coverage/project-integration",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@a2ui-mesh/contracts": "workspace:*",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@a2ui-mesh/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tooling": {
+      "types": "./dist/tooling.d.ts",
+      "import": "./dist/tooling.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --root ../.. --config vitest.config.ts packages/contracts/src --coverage.include='packages/contracts/src/**/*.ts' --coverage.reportsDirectory=coverage/contracts",
+    "typecheck": "tsc -b"
+  }
+}

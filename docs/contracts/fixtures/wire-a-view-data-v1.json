@@ -1,0 +1,30 @@
+{
+  "ref": "urn:a2ui-mesh:fixture:wire-a-view-data:1",
+  "payloadDigest": "c13c10b6c5a27f3c8b297954656e4b8a02ad5ae01ad9ec8886a76dc4d649c6d6",
+  "payload": {
+    "fixtureVersion": "1",
+    "fixtureId": "wire-a-view-data",
+    "wireVersion": "v0.9",
+    "catalogId": "urn:a2ui-mesh:catalog:react-antd:wire-a:1",
+    "surfaceId": "wire-a-surface",
+    "data": {
+      "title": "Wire A 固定结果",
+      "summary": "该界面仅验证标准协议、固定组件树和 Action 往返，不连接真实业务。",
+      "actionLabel": "继续",
+      "selection": "wire-a-choice"
+    },
+    "message": {
+      "version": "v0.9",
+      "updateDataModel": {
+        "surfaceId": "wire-a-surface",
+        "path": "/",
+        "value": {
+          "title": "Wire A 固定结果",
+          "summary": "该界面仅验证标准协议、固定组件树和 Action 往返，不连接真实业务。",
+          "actionLabel": "继续",
+          "selection": "wire-a-choice"
+        }
+      }
+    }
+  }
+}

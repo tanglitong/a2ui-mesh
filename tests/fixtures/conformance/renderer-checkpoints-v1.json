@@ -1,0 +1,155 @@
+{
+  "ref": "urn:a2ui-mesh:conformance:renderer-checkpoints:1",
+  "payloadDigest": "21d7eb35b0fd41639039f2df6b15363c01830fc7cc949a6dd8a6531cc328e0dd",
+  "payload": {
+    "fixtureVersion": "1",
+    "catalogId": "urn:a2ui-mesh:catalog:react-antd:wire-a:1",
+    "checkpoints": [
+      {
+        "fixtureId": "minimal-surface",
+        "surfaceId": "conformance-minimal",
+        "expectedSemantics": [
+          "root:Fixture surfaceContinue",
+          "title:Fixture surface",
+          "action:Continue",
+          "action-label:Continue"
+        ],
+        "operations": [
+          {
+            "version": "v0.9",
+            "createSurface": {
+              "surfaceId": "conformance-minimal",
+              "catalogId": "urn:a2ui-mesh:catalog:react-antd:wire-a:1",
+              "sendDataModel": false
+            }
+          },
+          {
+            "version": "v0.9",
+            "updateComponents": {
+              "surfaceId": "conformance-minimal",
+              "components": [
+                {
+                  "id": "root",
+                  "component": "Column",
+                  "children": ["title", "action"]
+                },
+                {
+                  "id": "title",
+                  "component": "Text",
+                  "text": { "path": "/title" },
+                  "variant": "h3"
+                },
+                {
+                  "id": "action",
+                  "component": "Button",
+                  "child": "action-label",
+                  "variant": "primary",
+                  "action": {
+                    "event": {
+                      "name": "fixture.activate",
+                      "context": { "entryId": { "path": "/entryId" } }
+                    }
+                  }
+                },
+                {
+                  "id": "action-label",
+                  "component": "Text",
+                  "text": { "path": "/actionLabel" }
+                }
+              ]
+            }
+          },
+          {
+            "version": "v0.9",
+            "updateDataModel": {
+              "surfaceId": "conformance-minimal",
+              "path": "/",
+              "value": {
+                "title": "Fixture surface",
+                "actionLabel": "Continue",
+                "entryId": "alpha"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "fixtureId": "collection-relative-binding",
+        "surfaceId": "conformance-collection",
+        "expectedSemantics": [
+          "root:AlphaSelect AlphaBetaSelect Beta",
+          "row:AlphaSelect Alpha",
+          "row-title:Alpha",
+          "row-action:Select Alpha",
+          "row-label:Select Alpha",
+          "row:BetaSelect Beta",
+          "row-title:Beta",
+          "row-action:Select Beta",
+          "row-label:Select Beta"
+        ],
+        "operations": [
+          {
+            "version": "v0.9",
+            "createSurface": {
+              "surfaceId": "conformance-collection",
+              "catalogId": "urn:a2ui-mesh:catalog:react-antd:wire-a:1",
+              "sendDataModel": false
+            }
+          },
+          {
+            "version": "v0.9",
+            "updateComponents": {
+              "surfaceId": "conformance-collection",
+              "components": [
+                {
+                  "id": "root",
+                  "component": "Column",
+                  "children": { "componentId": "row", "path": "/entries" }
+                },
+                {
+                  "id": "row",
+                  "component": "Column",
+                  "children": ["row-title", "row-action"]
+                },
+                {
+                  "id": "row-title",
+                  "component": "Text",
+                  "text": { "path": "title" }
+                },
+                {
+                  "id": "row-action",
+                  "component": "Button",
+                  "child": "row-label",
+                  "action": {
+                    "event": {
+                      "name": "fixture.activate",
+                      "context": { "entryId": { "path": "entryId" } }
+                    }
+                  }
+                },
+                {
+                  "id": "row-label",
+                  "component": "Text",
+                  "text": { "path": "label" }
+                }
+              ]
+            }
+          },
+          {
+            "version": "v0.9",
+            "updateDataModel": {
+              "surfaceId": "conformance-collection",
+              "path": "/",
+              "value": {
+                "entries": [
+                  { "entryId": "alpha", "label": "Select Alpha", "title": "Alpha" },
+                  { "entryId": "beta", "label": "Select Beta", "title": "Beta" }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

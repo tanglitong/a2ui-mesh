@@ -1,0 +1,33 @@
+{
+  "fixtureVersion": "1",
+  "source": "packages/contracts/src/generative-semantic-catalog-v2.json",
+  "cases": [
+    {
+      "caseId": "native_renderer_prop_rejected",
+      "mutation": {
+        "kind": "add_prompt_prop",
+        "capabilityId": "Button",
+        "key": "antdProps",
+        "value": "forbidden"
+      },
+      "expectedResult": "schema_reject"
+    },
+    {
+      "caseId": "invalid_child_mode_rejected",
+      "mutation": {
+        "kind": "set_child_mode",
+        "capabilityId": "ChoicePicker",
+        "value": "tree"
+      },
+      "expectedResult": "schema_reject"
+    },
+    {
+      "caseId": "missing_prompt_contract_rejected",
+      "mutation": {
+        "kind": "delete_prompt_contract",
+        "capabilityId": "TextField"
+      },
+      "expectedResult": "schema_reject"
+    }
+  ]
+}

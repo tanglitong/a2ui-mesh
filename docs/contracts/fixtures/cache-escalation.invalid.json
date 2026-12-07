@@ -1,0 +1,184 @@
+{
+  "contractVersion": "1",
+  "bundleId": "project-a-cache-escalation-invalid",
+  "projectId": "project-a",
+  "registrationId": "project-a.customer-detail",
+  "scenarioRelease": {
+    "ref": "urn:a2ui:scenario-release:customer-detail:1",
+    "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+  },
+  "semanticValidatorProfile": {
+    "ref": "urn:a2ui:validator-profile:project-integration:1",
+    "payloadDigest": "68acacd2c023739c5ac1a0d5f06667805e69a5ebe190641e663676ab5d96bafb"
+  },
+  "businessPortContracts": [
+    {
+      "ref": "urn:a2ui:business-port:customer.get:1",
+      "payloadDigest": "1625dadded489a64e8b0c7acd8606a24caf656337b6cf3cb72bd183f0697930e",
+      "payload": {
+        "contractVersion": "1",
+        "portId": "customer.get",
+        "portVersion": "1",
+        "toolId": "customer.get",
+        "effect": "READ",
+        "executionBoundary": "STANDARD",
+        "inputSchema": {
+          "ref": "urn:a2ui:schema:customer-get-input:1",
+          "payloadDigest": "0425f9d398fb4992ebad14eeddeffe91e4ccf684b2e1184cdc34c3ac4d3e4a44"
+        },
+        "outputSchema": {
+          "ref": "urn:a2ui:schema:customer-get-output:1",
+          "payloadDigest": "c2b5745df0b76d5f00ec7ea8a138e25754c832582b7f593369d829d703278675"
+        },
+        "errorSchema": {
+          "ref": "urn:a2ui:schema:directory-error:1",
+          "payloadDigest": "ca00fccfb408989eddc401062c4d1219a6aceb6b9b55412357f1790862e8f178"
+        },
+        "authorizationPolicy": {
+          "ref": "urn:a2ui:policy:customer-read-auth:1",
+          "payloadDigest": "bdf49c3c3882102fc017ffb661108c63a836d065888a4093994398cc55c2ea2f"
+        },
+        "dataAccessPolicy": {
+          "ref": "urn:a2ui:policy:customer-read-data:1",
+          "payloadDigest": "3a6eb0790f39ac87c94f3856b2dd2c5d110e6811602261a9a923d3bb23adc8b7"
+        },
+        "owner": {
+          "teamId": "customer-platform",
+          "serviceOwnerId": "customer-api-owner"
+        },
+        "maxAttemptDurationMs": 1000,
+        "maxResponseBytes": 131072,
+        "maxRecords": 1,
+        "resultKind": "business_data",
+        "readSemantics": {
+          "sideEffectFree": true,
+          "sameInputRetrySafe": true,
+          "maxAttempts": 2,
+          "sourcePosition": "snapshot_token",
+          "snapshotToken": {
+            "mode": "issue",
+            "tokenSchema": {
+              "ref": "urn:a2ui:schema:directory-snapshot-token:1",
+              "payloadDigest": "980481500c321e18db27f429ea8cfc7417e77c07d6e43ff7bacb3efdb5bee8d8"
+            }
+          },
+          "cacheCapability": {
+            "mode": "subject_private_revalidate",
+            "maxAgeMs": 30000,
+            "reauthorizeOnHit": true,
+            "staleIfError": false
+          }
+        }
+      }
+    }
+  ],
+  "businessPortBindings": [
+    {
+      "ref": "urn:a2ui:business-binding:customer.get:project-a:test:1",
+      "payloadDigest": "c52018a0ff56725422a9f395dbdc7d9742d8acead7a2215128d0237fd79d830d",
+      "payload": {
+        "bindingVersion": "1",
+        "bindingId": "project-a.customer.get.test",
+        "partition": {
+          "organizationId": "org-a",
+          "projectId": "project-a",
+          "environment": "test",
+          "tenantId": "tenant-a"
+        },
+        "registrationId": "project-a.customer-detail",
+        "environment": "test",
+        "portContractRef": "urn:a2ui:business-port:customer.get:1",
+        "portContractPayloadDigest": "1625dadded489a64e8b0c7acd8606a24caf656337b6cf3cb72bd183f0697930e",
+        "connector": "versioned_remote_bff",
+        "endpointRef": "service-registry://project-a/customer/v1",
+        "credentialRef": "secret://project-a/customer-reader",
+        "audience": "project-a-customer-api",
+        "transportContract": {
+          "ref": "urn:a2ui:transport:json-https-obo:1",
+          "payloadDigest": "6694ea8075001f6628da20f1afdafc74a763e2098bafc633b057534792db6aad"
+        },
+        "requestProjection": {
+          "ref": "urn:a2ui:projection:customer-get-request:1",
+          "payloadDigest": "1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047"
+        },
+        "responseProjection": {
+          "ref": "urn:a2ui:projection:customer-get-response:1",
+          "payloadDigest": "a9f4b3d22a523fdada41c85c175425bcd15b32b4cd0f54d9433accd52d7195a1"
+        }
+      }
+    }
+  ],
+  "viewDataAssemblies": [
+    {
+      "ref": "urn:a2ui:view-data-assembly:customer-summary:1",
+      "payloadDigest": "f6657c92a6f8a5877657e2ea2506326ecea5c816a809b6611915aa9d32dde90d",
+      "payload": {
+        "assemblyVersion": "1",
+        "assemblyId": "customer-summary.single-read",
+        "assemblyOwner": "gateway_read_assembler",
+        "scenarioRelease": {
+          "ref": "urn:a2ui:scenario-release:customer-detail:1",
+          "payloadDigest": "ee26f4137f88e2408f3f2e85b7d753592ca4b8034392d2bbd17247956c849c0a"
+        },
+        "allowedOrchestrationStates": [
+          "CUSTOMER_DETAIL_LOADING"
+        ],
+        "executionMode": "parallel",
+        "requirements": [
+          {
+            "requirementId": "customer",
+            "effect": "READ",
+            "portContractRef": "urn:a2ui:business-port:customer.get:1",
+            "portContractPayloadDigest": "1625dadded489a64e8b0c7acd8606a24caf656337b6cf3cb72bd183f0697930e",
+            "dependsOn": [],
+            "importance": "required",
+            "inputBindings": [
+              {
+                "targetPointer": "/customerId",
+                "source": {
+                  "kind": "trusted_input",
+                  "pointer": "/customerId"
+                }
+              }
+            ],
+            "timeoutMs": 1000,
+            "maxAttempts": 2,
+            "cachePolicy": {
+              "mode": "subject_private_revalidate",
+              "maxAgeMs": 60000,
+              "reauthorizeOnHit": true,
+              "staleIfError": false
+            },
+            "resultSlot": "customer"
+          }
+        ],
+        "consistencyGroups": [],
+        "totalDeadlineMs": 1200,
+        "maxConcurrency": 1,
+        "outputViewDataSchema": {
+          "ref": "urn:a2ui:schema:customer-summary-view-data:1",
+          "payloadDigest": "4cf0dd02c3ee55a5f5d1252d7a5d19b3c9cbb88f7a091d9a7f1a2f5973122434"
+        },
+        "outputProjectionManifest": {
+          "ref": "urn:a2ui:projection:customer-summary-view-data:1",
+          "payloadDigest": "066b8bce12d112a311077c2b14c488095c18525758c17cfd7b3244cffbc2f9d2"
+        },
+        "requiredFailure": "fixed_error",
+        "optionalFailure": "explicit_unavailable_status",
+        "provenanceRequired": true,
+        "commandsAllowed": false
+      }
+    }
+  ],
+  "hostComponentExtensions": [],
+  "componentScenarioBindings": [],
+  "validationMode": "fail_closed",
+  "partition": {
+    "organizationId": "org-a",
+    "projectId": "project-a",
+    "environment": "test",
+    "tenantId": "tenant-a"
+  },
+  "runtimePluginManifests": [],
+  "hostComponentConformanceEvidence": []
+}

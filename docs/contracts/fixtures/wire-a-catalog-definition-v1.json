@@ -1,0 +1,45 @@
+{
+  "ref": "urn:a2ui-mesh:catalog-definition:react-antd:wire-a:1",
+  "payloadDigest": "8fade69f55103fe19a5387fe3bbbaa8371d2b9488c85239ebe3ec2d37e8693df",
+  "payload": {
+    "catalogVersion": "1",
+    "catalogId": "urn:a2ui-mesh:catalog:react-antd:wire-a:1",
+    "sourceSchema": {
+      "ref": "docs/contracts/wire-route-contract-v1.schema.json",
+      "payloadDigest": "783af4a9042ac77d29593e7d0a1db1f668e754726532ca28fa4357161b34d146"
+    },
+    "componentOrder": ["Button", "Column", "Text"],
+    "components": [
+      {
+        "component": "Button",
+        "schemaDefinition": "#/$defs/ButtonComponent",
+        "requiredProps": ["action", "child"],
+        "semanticProps": ["action", "child", "variant"],
+        "rendererTarget": "antd.Button@6.6.0",
+        "propMapping": ["action.event->onClick", "child->children", "variant.primary->type.primary"]
+      },
+      {
+        "component": "Column",
+        "schemaDefinition": "#/$defs/ColumnComponent",
+        "requiredProps": ["children"],
+        "semanticProps": ["children"],
+        "rendererTarget": "antd.Flex@6.6.0",
+        "propMapping": ["children->children", "layout->vertical"]
+      },
+      {
+        "component": "Text",
+        "schemaDefinition": "#/$defs/TextComponent",
+        "requiredProps": ["text"],
+        "semanticProps": ["text", "variant"],
+        "rendererTarget": "antd.Typography@6.6.0",
+        "propMapping": ["text->children", "variant.body->Text", "variant.h3->Title.level3"]
+      }
+    ],
+    "security": {
+      "networkAccess": false,
+      "browserStorage": false,
+      "localFunctionCalls": false,
+      "actionExecution": "standard_event_only"
+    }
+  }
+}

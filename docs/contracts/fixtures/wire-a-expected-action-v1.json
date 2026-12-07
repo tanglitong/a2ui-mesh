@@ -1,0 +1,32 @@
+{
+  "ref": "urn:a2ui-mesh:fixture:wire-a-expected-action:1",
+  "payloadDigest": "7444402bcaf1beffea7332bcd3860b8b7faaabfe5c22b035cb347698e8ceddb2",
+  "payload": {
+    "fixtureVersion": "1",
+    "fixtureId": "wire-a-expected-action",
+    "message": {
+      "version": "v0.9",
+      "action": {
+        "name": "wire.continue",
+        "surfaceId": "wire-a-surface",
+        "sourceComponentId": "continue",
+        "timestamp": "2026-08-13T15:24:51.000Z",
+        "context": {
+          "selection": "wire-a-choice"
+        }
+      }
+    },
+    "mockIngressSidecar": {
+      "origin": "https://wire-a.local",
+      "csrfTokenDigest": "8760f90fb0e798cd75e285aecfb7c9a5e3bdbee92e618147d6993e2c2e94b637",
+      "authEpoch": 1,
+      "clientInstanceId": "wire-a-client",
+      "platformRunId": "wire-a-action-run",
+      "actionNonce": "wire-a-action-1",
+      "surfaceEpoch": 1,
+      "surfaceRevision": 1,
+      "checkpointDigest": "14e9dbcfcfa1815a113ee2df20c9740a36c5c4e9d049913e9fac1346e8a8dc21",
+      "expiresAt": "2026-08-13T15:29:51.000Z"
+    }
+  }
+}

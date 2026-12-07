@@ -1,0 +1,9 @@
+{
+  "assemblyEvidence": {
+    "ref": "urn:a2ui:assembly-evidence:customer-detail:1",
+    "payloadDigest": "a3d298ddfecc1bc8b167ff7ea39436e342fec6fffd7c6478ac99010fbc8fc559"
+  },
+  "evidenceEffectiveExpiresAt": "2026-08-13T08:05:00Z",
+  "viewDataExpiresAt": "2026-08-13T08:06:00Z",
+  "checkpointExpiresAt": "2026-08-13T08:07:00Z"
+}

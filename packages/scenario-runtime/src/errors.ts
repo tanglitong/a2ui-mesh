@@ -1,0 +1,44 @@
+export type ScenarioRuntimeReasonCode =
+  | 'ACTION_CONTEXT_INVALID'
+  | 'ACTION_DIGEST_CONFLICT'
+  | 'ACTION_EFFECT_REQUIRES_EXECUTOR'
+  | 'ACTION_NOT_ALLOWED'
+  | 'ACTION_NONCE_CONFLICT'
+  | 'ACTION_SOURCE_STATE_INVALID'
+  | 'AUTH_EPOCH_MISMATCH'
+  | 'ARTIFACT_IDENTITY_INVALID'
+  | 'CONVERSATION_NOT_FOUND'
+  | 'CONVERSATION_SCOPE_MISMATCH'
+  | 'ENTRYPOINT_BLOCKED'
+  | 'ENTRYPOINT_NOT_FOUND'
+  | 'ENTRYPOINT_ORIGIN_DENIED'
+  | 'ENTRYPOINT_REGISTRATION_MISMATCH'
+  | 'INTERACTION_LEASE_INVALID'
+  | 'INVALID_SCENARIO_DEFINITION'
+  | 'READ_ONLY_CLIENT'
+  | 'REGISTRATION_NOT_FOUND'
+  | 'SESSION_EXPIRED'
+  | 'SESSION_NOT_FOUND'
+  | 'STALE_STATE_VERSION'
+  | 'STALE_SURFACE'
+  | 'SURFACE_POLICY_INVALID'
+  | 'SURFACE_NOT_ACTIVE'
+  | 'SYSTEM_EVENT_INVALID'
+  | 'THREAD_REGISTRATION_CONFLICT'
+  | 'WORKFLOW_ACTION_REJECTED'
+  | 'WORKFLOW_GUARD_REQUIRED'
+  | 'WORKFLOW_SEMANTIC_ROLE_MISSING';
+
+export class ScenarioRuntimeError extends Error {
+  readonly reasonCode: ScenarioRuntimeReasonCode;
+
+  constructor(
+    reasonCode: ScenarioRuntimeReasonCode,
+    message: string = reasonCode,
+    options?: ErrorOptions,
+  ) {
+    super(message, options);
+    this.name = 'ScenarioRuntimeError';
+    this.reasonCode = reasonCode;
+  }
+}

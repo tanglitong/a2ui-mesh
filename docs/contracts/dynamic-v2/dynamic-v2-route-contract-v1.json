@@ -1,0 +1,68 @@
+{
+  "ref": "urn:a2ui-mesh:dynamic-v2:route-contract:1",
+  "payloadDigest": "f798446386cc9a45854fec9605a1a0709d89b9ea6f14af5a311559d6f33edb82",
+  "payload": {
+    "routeVersion": "1",
+    "status": "activated_for_dynamic_v2_implementation",
+    "entrypoint": {
+      "mode": "single_free_chatbox",
+      "shortcutPromptsAllowed": true,
+      "shortcutCarriesRoutingAuthority": false
+    },
+    "taskPolicy": {
+      "maxInteractiveTasks": 1,
+      "taskSwitch": "previous_becomes_read_only",
+      "historicalSurfaceMode": "read_only_checkpoint",
+      "staleActionPolicy": "fail_closed"
+    },
+    "runStages": [
+      "understanding",
+      "calling_tool",
+      "assembling_data",
+      "planning_ui",
+      "publishing"
+    ],
+    "degradation": {
+      "providerMissing": "dynamic_model_unavailable",
+      "providerFailed": "dynamic_model_failed",
+      "candidateRejected": "dynamic_candidate_rejected"
+    },
+    "topology": {
+      "reactDemo": {
+        "host": "127.0.0.1",
+        "port": 4173,
+        "responsibility": "host_sdk_chatbox_renderer"
+      },
+      "demoGateway": {
+        "host": "127.0.0.1",
+        "port": 8787,
+        "responsibility": "orchestration_provider_sse"
+      },
+      "demoBusinessApi": {
+        "host": "127.0.0.1",
+        "port": 8788,
+        "responsibility": "traditional_business_rest_api"
+      }
+    },
+    "transport": {
+      "hostToGateway": "http_sse",
+      "gatewayToBusiness": "http_json",
+      "gatewayToProvider": "openai_compatible_https"
+    },
+    "providerSecurity": {
+      "credentialLocation": "gateway_environment_only",
+      "frontendAccess": "forbidden",
+      "logging": "redacted",
+      "fixturePolicy": "no_real_credentials"
+    },
+    "cancellation": {
+      "scope": "current_run_only",
+      "businessRollback": "never_implied"
+    },
+    "excludedLegacyPaths": [
+      "business_search_regex_planner",
+      "scenario_menu_router",
+      "constrained_planner"
+    ]
+  }
+}

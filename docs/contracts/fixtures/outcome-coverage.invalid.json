@@ -1,0 +1,50 @@
+{
+  "evidenceVersion": "1",
+  "assemblyContractRef": "urn:a2ui:view-data-assembly:customer-detail:1",
+  "assemblyContractPayloadDigest": "b55a37d387dc3f234bdc74a9c8e4578cbbd46bd6d9038ac472ca72affb2f9f6f",
+  "resolvedProjectIntegrationSet": {
+    "ref": "urn:a2ui:resolved-integration:project-a:1",
+    "payloadDigest": "baf3a16005a7db07bd90c6d16aea68403ec56808f4cf70f4335c2254a46388c4"
+  },
+  "registrationId": "project-a.customer-detail",
+  "scenarioSessionId": "session-1",
+  "orchestrationState": "CUSTOMER_DETAIL_LOADING",
+  "stateVersion": 1,
+  "platformRunId": "run-1",
+  "attemptId": "assembly-attempt-1",
+  "subjectAuthorizationScopePayloadDigest": "12d505510ef4cc30f1410220850072151fc89cfb4e946d0ec286ff9c1db762b9",
+  "startedAt": "2026-08-13T08:00:00Z",
+  "deadlineAt": "2026-08-13T08:00:03Z",
+  "sealedAt": "2026-08-13T08:00:02Z",
+  "nodeOutcomes": [
+    {
+      "requirementId": "customer",
+      "importance": "required",
+      "status": "success",
+      "readExecutionReceipt": {
+        "ref": "urn:a2ui:read-receipt:customer:1",
+        "payloadDigest": "bc8a9361e223d989d127683d0ed6d2599a1737672b98ec3b931422dfb44ec5b4"
+      }
+    },
+    {
+      "requirementId": "customer",
+      "importance": "required",
+      "status": "success",
+      "readExecutionReceipt": {
+        "ref": "urn:a2ui:read-receipt:customer:1",
+        "payloadDigest": "bc8a9361e223d989d127683d0ed6d2599a1737672b98ec3b931422dfb44ec5b4"
+      }
+    }
+  ],
+  "sourceRevisionSet": {
+    "ref": "urn:a2ui:source-revision-set:1",
+    "payloadDigest": "8192dae722fe11cb744bd90dbeb8e3e70a35cd6a42029f95875148ac2a0904e2"
+  },
+  "effectiveExpiresAt": "2026-08-13T08:05:00Z",
+  "projectionRef": "urn:a2ui:projection:customer-detail:1",
+  "projectionPayloadDigest": "1b250ea199bec73d392caad39d1167d6edc43c81f20edead86eea52c52b94fc1",
+  "viewDataSchemaPayloadDigest": "94e94ae9facb57c1ce44e45aea33813804da42ed22817592972df9601c56d9cf",
+  "resultDisposition": {
+    "mode": "normal_view_data"
+  }
+}

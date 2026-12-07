@@ -1,0 +1,25 @@
+{
+  "ref": "urn:a2ui-mesh:fixture:wire-a-mock-execution-authority:1",
+  "payloadDigest": "5d74a877a41aaf021cf3674a6c2af5e69d7278c115bf0a79833a1052c3f68047",
+  "payload": {
+    "authorityVersion": "1",
+    "authorityId": "wire-a-mock-execution-authority",
+    "testClock": "2026-08-13T15:25:00.000Z",
+    "allowedOrigins": ["https://wire-a.local"],
+    "csrfTokenDigests": ["8760f90fb0e798cd75e285aecfb7c9a5e3bdbee92e618147d6993e2c2e94b637"],
+    "authEpoch": 1,
+    "clientInstanceId": "wire-a-client",
+    "currentCommit": {
+      "surfaceId": "wire-a-surface",
+      "surfaceEpoch": 1,
+      "surfaceRevision": 1,
+      "checkpointDigest": "14e9dbcfcfa1815a113ee2df20c9740a36c5c4e9d049913e9fac1346e8a8dc21",
+      "agUiRunRef": "urn:a2ui-mesh:fixture:wire-a-ag-ui-run:1",
+      "agUiRunPayloadDigest": "06ad5e39bce3c7e7d86bb0355e90e9e283b168a719a7ffc32e21f5105a1be734"
+    },
+    "nonceLedger": {
+      "accepted": [],
+      "idempotencyKey": "actionNonce+requestDigest"
+    }
+  }
+}

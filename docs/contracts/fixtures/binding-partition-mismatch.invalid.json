@@ -1,0 +1,39 @@
+{
+  "bundlePartition": {
+    "organizationId": "company",
+    "projectId": "project-a",
+    "environment": "test",
+    "tenantId": "tenant-a"
+  },
+  "registrationId": "project-a.customer-detail",
+  "binding": {
+    "bindingVersion": "1",
+    "bindingId": "customer.get.project-a.test",
+    "partition": {
+      "organizationId": "company",
+      "projectId": "project-a",
+      "environment": "test",
+      "tenantId": "tenant-b"
+    },
+    "registrationId": "project-a.customer-detail",
+    "environment": "test",
+    "portContractRef": "urn:a2ui:business-port:customer.get:1",
+    "portContractPayloadDigest": "1625dadded489a64e8b0c7acd8606a24caf656337b6cf3cb72bd183f0697930e",
+    "connector": "versioned_remote_bff",
+    "endpointRef": "service-registry://project-a/customer-bff/v1",
+    "credentialRef": "secret://project-a/customer-bff",
+    "audience": "project-a-customer-bff",
+    "transportContract": {
+      "ref": "urn:a2ui:transport:https-json:1",
+      "payloadDigest": "f510ed58fc3c59ec0a1cb7df48b0162eb2f7ddf56fa8ad4188de292559f04908"
+    },
+    "requestProjection": {
+      "ref": "urn:a2ui:projection:customer.get.request:1",
+      "payloadDigest": "1f58b9145b24d108d7ac38887338b3ea3229833b9c1e418250343f907bfd1047"
+    },
+    "responseProjection": {
+      "ref": "urn:a2ui:projection:customer.get.response:1",
+      "payloadDigest": "a9f4b3d22a523fdada41c85c175425bcd15b32b4cd0f54d9433accd52d7195a1"
+    }
+  }
+}

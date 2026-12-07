@@ -1,0 +1,30 @@
+{
+  "manifestVersion": "1",
+  "pluginId": "project-a.customer-overview.react-antd",
+  "pluginVersion": "1",
+  "rendererTarget": "react_antd",
+  "packageArtifact": {
+    "ref": "urn:a2ui:artifact:project-a-customer-overview-react-antd:1",
+    "payloadDigest": "ae1eae1d76e5b7c865c4122ce366a08025842566d2d96c75cc13e6353a73db0d"
+  },
+  "entrypointPath": "dist/missing.mjs",
+  "files": [
+    {
+      "path": "dist/project-a.customer-overview.react-antd.mjs",
+      "mediaType": "text/javascript",
+      "byteLength": 4096,
+      "sha256": "ae1eae1d76e5b7c865c4122ce366a08025842566d2d96c75cc13e6353a73db0d"
+    }
+  ],
+  "dependencyLock": {
+    "ref": "urn:a2ui:dependency-lock:project-a:1",
+    "payloadDigest": "0c030586945fe504b604ecc2e875c38ede400cd5cd73da9730302162e6b02c6f"
+  },
+  "sbom": {
+    "ref": "urn:a2ui:sbom:project-a:1",
+    "payloadDigest": "98f3ae1ef67113d8140d4f6cb8d2830070e21ea48f091be519659846c771a374"
+  },
+  "remoteEntrypoints": "forbidden",
+  "symbolicLinks": "forbidden",
+  "dynamicImport": "forbidden"
+}

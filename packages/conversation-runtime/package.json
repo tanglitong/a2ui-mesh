@@ -1,0 +1,25 @@
+{
+  "name": "@a2ui-mesh/conversation-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --root ../.. --config vitest.config.ts packages/conversation-runtime/src --coverage.include='packages/conversation-runtime/src/**/*.ts' --coverage.reportsDirectory=coverage/conversation-runtime",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@a2ui-mesh/contracts": "workspace:*"
+  }
+}

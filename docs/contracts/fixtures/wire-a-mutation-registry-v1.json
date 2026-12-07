@@ -1,0 +1,175 @@
+{
+  "ref": "urn:a2ui-mesh:fixture:wire-a-mutation-registry:1",
+  "payloadDigest": "a331e8861654df7f2f41c7727f4629b2ed1e533a8e8c3f5a4d4e23c586d47a99",
+  "payload": {
+    "registryVersion": "1",
+    "registryId": "wire-a-mutation-registry",
+    "definitions": [
+      {
+        "mutationId": "axe_serious_zero",
+        "kind": "renderer_hidden_effect_probe",
+        "operation": "probe",
+        "probe": "axe_serious_count",
+        "expected": 0
+      },
+      {
+        "mutationId": "baseline",
+        "kind": "none",
+        "operation": "none"
+      },
+      {
+        "mutationId": "csrf_digest_mismatch",
+        "kind": "identity_guard_override",
+        "operation": "json_patch",
+        "targetArtifactRef": "urn:a2ui-mesh:fixture:wire-a-expected-action:1",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/payload/mockIngressSidecar/csrfTokenDigest",
+            "value": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+          }
+        ]
+      },
+      {
+        "mutationId": "dangling_child",
+        "kind": "component_graph_override",
+        "operation": "json_patch",
+        "targetArtifactRef": "urn:a2ui-mesh:fixture:wire-a-fixed-recipe:1",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/payload/messages/1/updateComponents/components/0/children",
+            "value": ["title", "summary", "missing"]
+          }
+        ]
+      },
+      {
+        "mutationId": "expires_at_elapsed",
+        "kind": "identity_guard_override",
+        "operation": "json_patch",
+        "targetArtifactRef": "urn:a2ui-mesh:fixture:wire-a-mock-execution-authority:1",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/payload/testClock",
+            "value": "2026-08-13T15:30:00.000Z"
+          }
+        ]
+      },
+      {
+        "mutationId": "focus_preserved",
+        "kind": "renderer_hidden_effect_probe",
+        "operation": "probe",
+        "probe": "focus_identity",
+        "expected": "continue"
+      },
+      {
+        "mutationId": "lower_revision_after_commit",
+        "kind": "snapshot_order_override",
+        "operation": "candidate_metadata_override",
+        "surfaceRevision": 0
+      },
+      {
+        "mutationId": "mount_throw",
+        "kind": "renderer_phase_failure",
+        "operation": "failure_hook",
+        "phase": "mount",
+        "errorCode": "RENDERER_MOUNT_FAILED"
+      },
+      {
+        "mutationId": "origin_not_allowed",
+        "kind": "identity_guard_override",
+        "operation": "json_patch",
+        "targetArtifactRef": "urn:a2ui-mesh:fixture:wire-a-expected-action:1",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/payload/mockIngressSidecar/origin",
+            "value": "https://forged.invalid"
+          }
+        ]
+      },
+      {
+        "mutationId": "overlay_contained",
+        "kind": "renderer_hidden_effect_probe",
+        "operation": "probe",
+        "probe": "overlay_scope",
+        "expected": "wire-a-root"
+      },
+      {
+        "mutationId": "processor_apply_throw",
+        "kind": "renderer_phase_failure",
+        "operation": "failure_hook",
+        "phase": "processor_apply",
+        "errorCode": "PROCESSOR_APPLY_FAILED"
+      },
+      {
+        "mutationId": "revision_minus_one",
+        "kind": "surface_revision_override",
+        "operation": "json_patch",
+        "targetArtifactRef": "urn:a2ui-mesh:fixture:wire-a-expected-action:1",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/payload/mockIngressSidecar/surfaceRevision",
+            "value": 0
+          }
+        ]
+      },
+      {
+        "mutationId": "same_nonce_same_digest",
+        "kind": "action_replay",
+        "operation": "replay",
+        "targetArtifactRef": "urn:a2ui-mesh:fixture:wire-a-expected-action:1",
+        "count": 2
+      },
+      {
+        "mutationId": "same_revision_different_digest",
+        "kind": "checkpoint_digest_override",
+        "operation": "json_patch",
+        "targetArtifactRef": "urn:a2ui-mesh:fixture:wire-a-ag-ui-run:1",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/payload/events/1/content/a2ui_operations/2/updateDataModel/value/summary",
+            "value": "Digest conflict"
+          }
+        ],
+        "candidateSurfaceRevision": 1
+      },
+      {
+        "mutationId": "swap_throw",
+        "kind": "renderer_phase_failure",
+        "operation": "failure_hook",
+        "phase": "swap",
+        "errorCode": "RENDERER_SWAP_FAILED"
+      },
+      {
+        "mutationId": "unknown_catalog_id",
+        "kind": "catalog_id_override",
+        "operation": "json_patch",
+        "targetArtifactRef": "urn:a2ui-mesh:fixture:wire-a-fixed-recipe:1",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/payload/messages/0/createSurface/catalogId",
+            "value": "urn:a2ui-mesh:catalog:unknown"
+          }
+        ]
+      },
+      {
+        "mutationId": "unknown_selection",
+        "kind": "action_context_override",
+        "operation": "json_patch",
+        "targetArtifactRef": "urn:a2ui-mesh:fixture:wire-a-expected-action:1",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/payload/message/action/context/selection",
+            "value": "wire-a-forged-choice"
+          }
+        ]
+      }
+    ]
+  }
+}

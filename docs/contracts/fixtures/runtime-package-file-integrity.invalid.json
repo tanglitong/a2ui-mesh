@@ -1,0 +1,76 @@
+{
+  "runtimePluginManifest": {
+    "manifestVersion": "1",
+    "pluginId": "project-a.customer-overview.react-antd",
+    "pluginVersion": "1",
+    "rendererTarget": "react_antd",
+    "packageArtifact": {
+      "ref": "urn:a2ui:artifact:project-a-customer-overview-react-antd:1",
+      "payloadDigest": "68d13fe055cf85cbd1e2d056c765bc73ffca9377b780aea7cd94dd83c8cf7658"
+    },
+    "entrypointPath": "dist/project-a.customer-overview.react-antd.mjs",
+    "files": [
+      {
+        "path": "dist/project-a.customer-overview.react-antd.mjs",
+        "mediaType": "text/javascript",
+        "byteLength": 40,
+        "sha256": "8784d4618695baa301294a06f9569bff5674497fb35af240db884e5c0486aaa0"
+      }
+    ],
+    "dependencyLock": {
+      "ref": "urn:a2ui:dependency-lock:project-a:1",
+      "payloadDigest": "1493b93f47efddb5d393e4c620ae7063ed1a6ad3b6354e3b9f65565354b709c4"
+    },
+    "sbom": {
+      "ref": "urn:a2ui:sbom:project-a:1",
+      "payloadDigest": "981867c260e3981ca101d1542bd9bb1b740975cf6ce9e3e502887e5cbccf63ce"
+    },
+    "remoteEntrypoints": "forbidden",
+    "symbolicLinks": "forbidden",
+    "dynamicImport": "forbidden"
+  },
+  "runtimePackage": {
+    "ref": "urn:a2ui:artifact:project-a-customer-overview-react-antd:1",
+    "payloadDigest": "68d13fe055cf85cbd1e2d056c765bc73ffca9377b780aea7cd94dd83c8cf7658",
+    "payload": {
+      "packageVersion": "1",
+      "files": [
+        {
+          "path": "dist/project-a.customer-overview.react-antd.mjs",
+          "mediaType": "text/javascript",
+          "byteLength": 40,
+          "sha256": "8784d4618695baa301294a06f9569bff5674497fb35af240db884e5c0486aaa0",
+          "contentBase64": "ZXhwb3J0IGNvbnN0IEN1c3RvbWVyT3ZlcnZpZXc9KCk9Pm51bGw7IA=="
+        }
+      ]
+    }
+  },
+  "dependencyLock": {
+    "ref": "urn:a2ui:dependency-lock:project-a:1",
+    "payloadDigest": "1493b93f47efddb5d393e4c620ae7063ed1a6ad3b6354e3b9f65565354b709c4",
+    "payload": {
+      "lockVersion": "1",
+      "dependencies": [
+        {
+          "name": "antd",
+          "version": "5.0.0",
+          "integrity": "0c030586945fe504b604ecc2e875c38ede400cd5cd73da9730302162e6b02c6f"
+        }
+      ]
+    }
+  },
+  "sbom": {
+    "ref": "urn:a2ui:sbom:project-a:1",
+    "payloadDigest": "981867c260e3981ca101d1542bd9bb1b740975cf6ce9e3e502887e5cbccf63ce",
+    "payload": {
+      "sbomVersion": "1",
+      "format": "cyclonedx_json",
+      "components": [
+        {
+          "name": "antd",
+          "version": "5.0.0"
+        }
+      ]
+    }
+  }
+}

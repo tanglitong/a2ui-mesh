@@ -1,0 +1,43 @@
+# macOS and editor state
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# JavaScript package state
+node_modules/
+.pnpm-store/
+dist/
+dist-types/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Test and build reports
+playwright-report/
+test-results/
+.playwright-cli/
+.nyc_output/
+
+# Logs and temporary state
+*.log
+.cache/
+.tmp/
+tmp/
+
+
+# Beads / Dolt local state (not published)
+.beads/
+.dolt/
+*.db
+.beads-credential-key
+*.gate.lock*
+
+# Local agent tooling (not published)
+.codex/
+.agents/

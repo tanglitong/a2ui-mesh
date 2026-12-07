@@ -1,0 +1,27 @@
+{
+  "name": "@a2ui-mesh/semantic-catalog",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --root ../.. --config vitest.config.ts packages/semantic-catalog/src --coverage.include='packages/semantic-catalog/src/**/*.ts' --coverage.reportsDirectory=coverage/semantic-catalog",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@a2ui-mesh/contracts": "workspace:*",
+    "@a2ui/web_core": "0.10.6",
+    "zod": "3.25.76"
+  }
+}

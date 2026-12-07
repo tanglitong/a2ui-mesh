@@ -1,0 +1,151 @@
+{
+  "ref": "urn:a2ui-mesh:semantic-catalog-source:generative-ui-g3:1",
+  "payloadDigest": "390267ff10348c10c64129813ffe0f29c3cb4a68dfc4207911257981a660e7f9",
+  "payload": {
+    "catalogVersion": "1",
+    "catalogId": "urn:a2ui-mesh:catalog:react-antd:generative-g3:1",
+    "componentOrder": [
+      "Button",
+      "Card",
+      "CheckBox",
+      "ChoicePicker",
+      "Column",
+      "DataTable",
+      "List",
+      "Metric",
+      "Row",
+      "StatusBadge",
+      "Text",
+      "TextField"
+    ],
+    "components": [
+      {
+        "capabilityId": "Button",
+        "category": "action",
+        "description": "Triggers one pre-registered standard Action. It never invokes a business API directly.",
+        "requiredProps": ["child"],
+        "semanticProps": ["action", "child", "isValid", "variant"],
+        "bindingProps": [],
+        "actionProps": ["action"],
+        "rendererTarget": "antd.Button@6.6.0"
+      },
+      {
+        "capabilityId": "Card",
+        "category": "layout",
+        "description": "Groups one semantic child into a visually bounded content region.",
+        "requiredProps": ["child"],
+        "semanticProps": ["child", "weight"],
+        "bindingProps": [],
+        "actionProps": [],
+        "rendererTarget": "antd.Card@6.6.0"
+      },
+      {
+        "capabilityId": "CheckBox",
+        "category": "input",
+        "description": "Edits one boolean draft value with an accessible label and validation errors.",
+        "requiredProps": ["label", "value"],
+        "semanticProps": ["label", "validationErrors", "value"],
+        "bindingProps": ["value"],
+        "actionProps": [],
+        "rendererTarget": "antd.Checkbox@6.6.0"
+      },
+      {
+        "capabilityId": "ChoicePicker",
+        "category": "input",
+        "description": "Selects one or more values from server-provided semantic options.",
+        "requiredProps": ["label", "options", "value"],
+        "semanticProps": ["filterable", "label", "options", "value", "variant"],
+        "bindingProps": ["value"],
+        "actionProps": [],
+        "rendererTarget": "antd.Select@6.6.0"
+      },
+      {
+        "capabilityId": "Column",
+        "category": "layout",
+        "description": "Stacks semantic children vertically with portable alignment and weighting.",
+        "requiredProps": ["children"],
+        "semanticProps": ["align", "children", "justify", "weight"],
+        "bindingProps": ["children"],
+        "actionProps": [],
+        "rendererTarget": "antd.Flex@6.6.0"
+      },
+      {
+        "capabilityId": "DataTable",
+        "category": "data",
+        "description": "Displays authorized row data using explicit semantic columns and an accessible label.",
+        "requiredProps": ["ariaLabel", "columns", "rows", "rowKey"],
+        "semanticProps": ["ariaLabel", "columns", "emptyText", "rows", "rowKey", "size"],
+        "bindingProps": ["rows"],
+        "actionProps": [],
+        "rendererTarget": "antd.Table@6.6.0"
+      },
+      {
+        "capabilityId": "List",
+        "category": "data",
+        "description": "Renders a finite vertical or horizontal collection of semantic children.",
+        "requiredProps": ["children"],
+        "semanticProps": ["align", "children", "direction"],
+        "bindingProps": ["children"],
+        "actionProps": [],
+        "rendererTarget": "antd.Flex@6.6.0"
+      },
+      {
+        "capabilityId": "Metric",
+        "category": "data",
+        "description": "Displays one labelled numeric or textual summary value without business interpretation.",
+        "requiredProps": ["label", "value"],
+        "semanticProps": ["label", "precision", "suffix", "value"],
+        "bindingProps": ["value"],
+        "actionProps": [],
+        "rendererTarget": "antd.Statistic@6.6.0"
+      },
+      {
+        "capabilityId": "Row",
+        "category": "layout",
+        "description": "Places semantic children in a wrapping horizontal row.",
+        "requiredProps": ["children"],
+        "semanticProps": ["align", "children", "justify", "weight"],
+        "bindingProps": ["children"],
+        "actionProps": [],
+        "rendererTarget": "antd.Flex@6.6.0"
+      },
+      {
+        "capabilityId": "StatusBadge",
+        "category": "content",
+        "description": "Displays a semantic status label using a portable tone rather than a library color prop.",
+        "requiredProps": ["label", "tone"],
+        "semanticProps": ["label", "tone"],
+        "bindingProps": ["label", "tone"],
+        "actionProps": [],
+        "rendererTarget": "antd.Tag@6.6.0"
+      },
+      {
+        "capabilityId": "Text",
+        "category": "content",
+        "description": "Displays trusted text with a portable body or heading variant.",
+        "requiredProps": ["text"],
+        "semanticProps": ["text", "variant"],
+        "bindingProps": ["text"],
+        "actionProps": [],
+        "rendererTarget": "antd.Typography@6.6.0"
+      },
+      {
+        "capabilityId": "TextField",
+        "category": "input",
+        "description": "Edits one textual draft value with label, semantic variant and validation errors.",
+        "requiredProps": ["label", "value"],
+        "semanticProps": ["label", "validationErrors", "value", "variant"],
+        "bindingProps": ["value"],
+        "actionProps": [],
+        "rendererTarget": "antd.Input@6.6.0"
+      }
+    ],
+    "security": {
+      "networkAccess": false,
+      "browserStorage": false,
+      "localFunctionCalls": false,
+      "nativeAntdProps": false,
+      "actionExecution": "standard_event_only"
+    }
+  }
+}

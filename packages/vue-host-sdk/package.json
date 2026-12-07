@@ -1,0 +1,34 @@
+{
+  "name": "@a2ui-mesh/vue-host-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist",
+    "!dist/**/*.test.*",
+    "!dist/.tsbuildinfo"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --root ../.. --config vitest.config.ts packages/vue-host-sdk/src --coverage.include='packages/vue-host-sdk/src/**/*.ts' --coverage.reportsDirectory=coverage/vue-host-sdk",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@a2ui-mesh/contracts": "workspace:*",
+    "@a2ui-mesh/presentation-host": "workspace:*",
+    "@a2ui-mesh/vue-element": "workspace:*"
+  },
+  "peerDependencies": {
+    "vue": "3.5.41"
+  },
+  "devDependencies": {
+    "jsdom": "30.0.1",
+    "vue": "3.5.41"
+  }
+}

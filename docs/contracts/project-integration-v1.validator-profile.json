@@ -1,0 +1,40 @@
+{
+  "ref": "urn:a2ui:validator-profile:project-integration:1",
+  "payloadDigest": "68acacd2c023739c5ac1a0d5f06667805e69a5ebe190641e663676ab5d96bafb",
+  "payload": {
+    "profileVersion": "1",
+    "validatorId": "a2ui.project-integration",
+    "validatorVersion": "1",
+    "canonicalization": "RFC8785_JCS",
+    "digestAlgorithm": "SHA-256",
+    "invariantIds": [
+      "artifact-digest-membership",
+      "registration-closure",
+      "partition-registration-equality",
+      "business-binding-partition-equality",
+      "resolved-integration-set-membership",
+      "read-only-assembly",
+      "assembly-dag",
+      "assembly-failure-semantics",
+      "empty-source-set-on-safe-failure",
+      "read-execution-receipt-origin",
+      "outcome-exact-set",
+      "source-revision-set-exactness",
+      "cache-capability-dominance",
+      "deadline-budget",
+      "snapshot-consistency",
+      "snapshot-token-identity",
+      "expiry-chain",
+      "single-command-action",
+      "component-slot-mapping",
+      "component-action-injection",
+      "component-binding-propagation",
+      "runtime-plugin-manifest",
+      "runtime-plugin-package-closure",
+      "host-component-conformance-evidence",
+      "host-component-fixture-registry-closure",
+      "catalog-runtime-membership",
+      "gate-activation"
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "ref": "urn:a2ui-mesh:conformance:suite:1",
+  "payloadDigest": "68c7907fc67da6f4795eda5fc898e8f2cf98f20b9e045559be717e488dee7100",
+  "payload": {
+    "suiteVersion": "1",
+    "rendererFixture": {
+      "ref": "urn:a2ui-mesh:conformance:renderer-checkpoints:1",
+      "payloadDigest": "21d7eb35b0fd41639039f2df6b15363c01830fc7cc949a6dd8a6531cc328e0dd"
+    },
+    "reusedWireArtifacts": [
+      {
+        "path": "docs/contracts/fixtures/wire-a-ag-ui-run-v1.json",
+        "ref": "urn:a2ui-mesh:fixture:wire-a-ag-ui-run:1",
+        "payloadDigest": "06ad5e39bce3c7e7d86bb0355e90e9e283b168a719a7ffc32e21f5105a1be734",
+        "purpose": "cumulative_checkpoint_resync"
+      },
+      {
+        "path": "docs/contracts/fixtures/wire-a-expected-action-v1.json",
+        "ref": "urn:a2ui-mesh:fixture:wire-a-expected-action:1",
+        "payloadDigest": "7444402bcaf1beffea7332bcd3860b8b7faaabfe5c22b035cb347698e8ceddb2",
+        "purpose": "action_round_trip"
+      },
+      {
+        "path": "docs/contracts/fixtures/wire-a-fixed-recipe-v1.json",
+        "ref": "urn:a2ui-mesh:fixture:wire-a-fixed-recipe:1",
+        "payloadDigest": "317eb596d3adf2e018fb91800a8fea4152cc7e3f73e0e300310cd129f4b56fb4",
+        "purpose": "schema_and_graph"
+      }
+    ],
+    "oracleTests": [
+      {
+        "path": "packages/contracts/src/contracts.test.ts",
+        "caseIds": ["forged-action"]
+      },
+      {
+        "path": "tests/x0/renderer-conformance.test.ts",
+        "caseIds": [
+          "action-round-trip",
+          "basic-binding",
+          "collection-relative-binding",
+          "cumulative-checkpoint-resync",
+          "dangling-graph",
+          "digest-conflict",
+          "invalid-binding",
+          "minimal-surface",
+          "renderer-lifecycle",
+          "stale-revision",
+          "unknown-catalog",
+          "unknown-component"
+        ]
+      }
+    ],
+    "cases": [
+      {
+        "caseId": "action-round-trip",
+        "kind": "valid",
+        "purpose": "action",
+        "input": "wire-a-expected-action-v1",
+        "mutation": "none",
+        "expectedResult": "pass",
+        "reasonCode": "ACTION_ACCEPTED",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "basic-binding",
+        "kind": "valid",
+        "purpose": "binding",
+        "input": "minimal-surface",
+        "mutation": "none",
+        "expectedResult": "pass",
+        "reasonCode": "BINDING_RESOLVED",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "collection-relative-binding",
+        "kind": "valid",
+        "purpose": "binding",
+        "input": "collection-relative-binding",
+        "mutation": "none",
+        "expectedResult": "pass",
+        "reasonCode": "COLLECTION_SCOPE_RESOLVED",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "cumulative-checkpoint-resync",
+        "kind": "valid",
+        "purpose": "checkpoint",
+        "input": "wire-a-ag-ui-run-v1",
+        "mutation": "replay_same_revision_same_digest",
+        "expectedResult": "pass",
+        "reasonCode": "IDEMPOTENT_REPLAY",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "dangling-graph",
+        "kind": "invalid",
+        "purpose": "graph",
+        "input": "collection-relative-binding",
+        "mutation": "replace_root_child_with_missing",
+        "expectedResult": "fail_closed",
+        "reasonCode": "DANGLING_COMPONENT_REFERENCE",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "digest-conflict",
+        "kind": "invalid",
+        "purpose": "checkpoint",
+        "input": "collection-relative-binding",
+        "mutation": "same_revision_changed_data",
+        "expectedResult": "fail_closed",
+        "reasonCode": "CHECKPOINT_DIGEST_CONFLICT",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "forged-action",
+        "kind": "invalid",
+        "purpose": "action",
+        "input": "wire-a-expected-action-v1",
+        "mutation": "replace_authority_digest",
+        "expectedResult": "fail_closed",
+        "reasonCode": "ACTION_AUTHORITY_INVALID",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "invalid-binding",
+        "kind": "invalid",
+        "purpose": "binding",
+        "input": "collection-relative-binding",
+        "mutation": "replace_relative_path_with_missing",
+        "expectedResult": "fail_closed",
+        "reasonCode": "BINDING_NOT_RESOLVED",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "minimal-surface",
+        "kind": "valid",
+        "purpose": "schema",
+        "input": "minimal-surface",
+        "mutation": "none",
+        "expectedResult": "pass",
+        "reasonCode": "SURFACE_ACCEPTED",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "renderer-lifecycle",
+        "kind": "valid",
+        "purpose": "renderer_lifecycle",
+        "input": "minimal-surface",
+        "mutation": "mount_unmount_remount",
+        "expectedResult": "pass",
+        "reasonCode": "LIFECYCLE_CLEAN",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "stale-revision",
+        "kind": "invalid",
+        "purpose": "checkpoint",
+        "input": "collection-relative-binding",
+        "mutation": "commit_lower_revision",
+        "expectedResult": "fail_closed",
+        "reasonCode": "STALE_CHECKPOINT",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "unknown-catalog",
+        "kind": "invalid",
+        "purpose": "schema",
+        "input": "minimal-surface",
+        "mutation": "replace_catalog_id",
+        "expectedResult": "fail_closed",
+        "reasonCode": "CATALOG_NOT_INSTALLED",
+        "runtimes": ["react-antd", "vue-element"]
+      },
+      {
+        "caseId": "unknown-component",
+        "kind": "invalid",
+        "purpose": "schema",
+        "input": "minimal-surface",
+        "mutation": "replace_component_type",
+        "expectedResult": "fail_closed",
+        "reasonCode": "COMPONENT_NOT_IN_CATALOG",
+        "runtimes": ["react-antd", "vue-element"]
+      }
+    ]
+  }
+}
